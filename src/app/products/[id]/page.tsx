@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductActions from "@/components/ProductActions";
+import ProductReviews from "@/components/ProductReviews";
 import { getProductById } from "@/lib/products";
 
 interface ProductDetailsPageProps {
@@ -24,7 +25,8 @@ async function ProductDetailsContent({ params }: ProductDetailsPageProps) {
   const isInStock = product.stock > 0;
 
   return (
-    <div className="mt-6 grid grid-cols-1 gap-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs md:grid-cols-2 md:p-8">
+    <>
+      <div className="mt-6 grid grid-cols-1 gap-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs md:grid-cols-2 md:p-8">
       {/* Product Image */}
       <div className="overflow-hidden rounded-xl bg-gray-100">
         <Image
@@ -73,6 +75,10 @@ async function ProductDetailsContent({ params }: ProductDetailsPageProps) {
         <ProductActions product={product} />
       </div>
     </div>
+
+    {/* Customer Reviews Section */}
+    <ProductReviews productId={product._id} />
+    </>
   );
 }
 

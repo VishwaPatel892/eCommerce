@@ -7,6 +7,7 @@ import { getAllProducts } from "@/lib/products";
 import OrderModel from "@/models/Order";
 import UserModel from "@/models/User";
 import AdminProductManager from "@/components/AdminProductManager";
+import AdminOrderManager from "@/components/AdminOrderManager";
 
 // Helper Server Component that checks ADMIN role and loads dashboard data
 async function AdminDashboardContent() {
@@ -80,6 +81,9 @@ async function AdminDashboardContent() {
 
       {/* Product CRUD Manager */}
       <AdminProductManager initialProducts={products} />
+
+      {/* Customer Order Management */}
+      <AdminOrderManager />
     </div>
   );
 }
