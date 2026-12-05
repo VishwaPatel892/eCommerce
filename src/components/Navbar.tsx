@@ -6,6 +6,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
+import { useCartStore } from "@/store/useCartStore";
+import { useWishlistStore } from "@/store/useWishlistStore";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -18,6 +20,13 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const { data: session } = useSession();
+
+  const cartItems = useCartStore((state) => state.items);
+  const wishlistItems = useWishlistStore((state) => state.items);
+
+  // Calculate total quantity in cart
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const wishlistCount = wishlistItems.length;
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen);
@@ -48,6 +57,12 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
+            const badgeCount =
+              link.href === "/cart"
+                ? cartCount
+                : link.href === "/wishlist"
+                  ? wishlistCount
+                  : 0;
 
             return (
               <Link
@@ -60,6 +75,14 @@ export default function Navbar() {
                 }
               >
                 {link.name}
+                {badgeCount > 0 && (
+                  <span
+                    suppressHydrationWarning
+                    className="ml-1.5 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700"
+                  >
+                    {badgeCount}
+                  </span>
+                )}
               </Link>
             );
           })}

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProductActions from "@/components/ProductActions";
 import { getProductById } from "@/lib/products";
 
 interface ProductDetailsPageProps {
@@ -68,23 +69,8 @@ async function ProductDetailsContent({ params }: ProductDetailsPageProps) {
           {product.description}
         </p>
 
-        {/* Action Buttons (will be connected to Zustand in Phase 6) */}
-        <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
-          <button
-            type="button"
-            disabled={!isInStock}
-            className="flex-1 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
-          >
-            {isInStock ? "Add to Cart (Phase 6)" : "Out of Stock"}
-          </button>
-
-          <button
-            type="button"
-            className="rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-100"
-          >
-            Add to Wishlist (Phase 6)
-          </button>
-        </div>
+        {/* Action Buttons connected to Zustand Cart & Wishlist stores */}
+        <ProductActions product={product} />
       </div>
     </div>
   );
