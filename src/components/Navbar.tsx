@@ -99,6 +99,13 @@ export default function Navbar() {
               )}
 
               <Link
+                href="/orders"
+                className="text-sm font-medium text-gray-700 hover:text-blue-600"
+              >
+                Orders
+              </Link>
+
+              <Link
                 href="/profile"
                 className="text-sm font-medium text-gray-700 hover:text-blue-600"
               >
@@ -176,6 +183,14 @@ export default function Navbar() {
                     Admin Dashboard
                   </Link>
                 )}
+
+                <Link
+                  href="/orders"
+                  onClick={closeMenu}
+                  className="text-sm font-medium text-gray-700"
+                >
+                  My Orders
+                </Link>
 
                 <Link
                   href="/profile"
