@@ -1,35 +1,59 @@
-# ShopEase — E-Commerce Store (Next.js)
+# ShopEase — Full-Stack E-Commerce Store (Next.js)
 
-A beginner-friendly full-stack E-Commerce web application built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **MongoDB (Mongoose)**, **Auth.js**, and **Zustand**.
+A beginner-friendly full-stack E-Commerce web application built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **MongoDB (Mongoose)**, **Auth.js**, **Zustand**, **React Hook Form**, and **Zod**.
 
-## Project Folder Structure
+## Features Completed (Phases 1–10)
 
-```text
-src/
-├── app/                # Next.js App Router pages, layouts, and API routes
-│   ├── api/            # Backend API Route Handlers (e.g. /api/health)
-│   ├── globals.css     # Global Tailwind CSS styles
-│   ├── layout.tsx      # Root layout wrapping all pages
-│   └── page.tsx        # Home page (/)
-├── components/         # Reusable UI components (Navbar, Footer, ProductCard)
-├── lib/                # Helper functions (MongoDB connection, auth config)
-├── models/             # Mongoose schemas and database models
-├── store/              # Zustand state management (Cart and Wishlist)
-└── types/              # Shared TypeScript interfaces
-```
+1. **Project Setup & Folder Structure** — Clean `src/` organization (`app/`, `components/`, `lib/`, `models/`, `store/`, `types/`).
+2. **Navbar, Footer & Layouts** — Responsive Navbar with mobile menu, active route highlight, and shared Root Layout.
+3. **Home, Products & Product Details** — Hero banner, category filter, live search, and dynamic `/products/[id]` pages.
+4. **MongoDB & Product APIs** — Cached Mongoose connection, `Product` schema, `/api/products` CRUD, and `/api/products/seed`.
+5. **Authentication (Auth.js + bcrypt)** — Login (`/login`), Registration (`/register`), `USER` & `ADMIN` roles, and protected `/profile`.
+6. **Cart & Wishlist (Zustand)** — Persistent `localStorage` stores for `/cart` and `/wishlist`.
+7. **Checkout & Orders** — Protected `/checkout` form, server-side total calculation, `Order` model, and `/orders` history.
+8. **Admin Dashboard** — Protected `/admin` page for `ADMIN` users to add, edit, and delete products.
+9. **Reviews & Order Management** — Customer product reviews (`/api/reviews`) and Admin order status updates (`/api/admin/orders`).
+10. **Testing & Deployment** — Unit tests (`npm test`), ESLint, production build verification, and Vercel deployment guide.
 
-## Getting Started
+## Local Setup
 
 1. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Copy `.env.example` to `.env.local` and fill in your values when needed (starting in Phase 4).
+2. Create `.env.local` from `.env.example`:
+   ```env
+   MONGODB_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/ecommerce_next
+   AUTH_SECRET=your_random_secret_string
+   AUTH_URL=http://localhost:3000
+   ```
 
 3. Run the development server:
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+4. Seed sample products (optional, once MongoDB is connected):
+   ```bash
+   curl -X POST http://localhost:3000/api/products/seed
+   ```
+
+## Testing
+
+Run all checks locally:
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+## Deploying to Vercel
+
+1. Push your repository to GitHub.
+2. Import the repository in [Vercel](https://vercel.com/).
+3. Add the Environment Variables in Vercel Project Settings:
+   - `MONGODB_URI` (from MongoDB Atlas)
+   - `AUTH_SECRET` (generate with `openssl rand -base64 32`)
+   - `AUTH_URL` (your Vercel deployment URL, e.g. `https://your-app.vercel.app`)
+4. Click **Deploy**.
