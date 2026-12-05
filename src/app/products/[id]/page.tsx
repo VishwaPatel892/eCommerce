@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { sampleProducts } from "@/lib/sampleProducts";
+import { getProductById } from "@/lib/products";
 
 interface ProductDetailsPageProps {
   params: Promise<{ id: string }>;
@@ -12,8 +12,8 @@ interface ProductDetailsPageProps {
 async function ProductDetailsContent({ params }: ProductDetailsPageProps) {
   const { id } = await params;
 
-  // Find the matching product by its _id
-  const product = sampleProducts.find((item) => item._id === id);
+  // Find the matching product by its _id from MongoDB (or fallback)
+  const product = await getProductById(id);
 
   // Show the built-in Next.js 404 page if the product does not exist
   if (!product) {

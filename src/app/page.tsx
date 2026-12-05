@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { sampleProducts } from "@/lib/sampleProducts";
+import { getAllProducts } from "@/lib/products";
 
 const categories = [
   { name: "Electronics", description: "Headphones, keyboards, and gadgets" },
@@ -9,11 +10,23 @@ const categories = [
   { name: "Home", description: "Desk lamps, mugs, and home gear" },
 ];
 
+// Async Server Component that loads featured products from MongoDB (or fallback)
+async function FeaturedProducts() {
+  const products = await getAllProducts();
+  const featuredProducts = products.slice(0, 4);
+
+  return (
+    <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {featuredProducts.map((product) => (
+        <ProductCard key={product._id} product={product} />
+      ))}
+    </div>
+  );
+}
+
 // HomePage is a Server Component that renders the hero section,
 // category links, and featured products.
 export default function HomePage() {
-  const featuredProducts = sampleProducts.slice(0, 4);
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       {/* Hero Section */}
@@ -70,11 +83,13 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product._id} product={product} />
-          ))}
-        </div>
+        <Suspense
+          fallback={
+            <p className="mt-6 text-gray-500">Loading featured products...</p>
+          }
+        >
+          <FeaturedProducts />
+        </Suspense>
       </section>
     </div>
   );

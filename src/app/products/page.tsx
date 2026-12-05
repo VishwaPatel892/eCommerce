@@ -1,19 +1,20 @@
 import { Suspense } from "react";
 import ProductList from "@/components/ProductList";
-import { sampleProducts } from "@/lib/sampleProducts";
+import { getAllProducts } from "@/lib/products";
 
 interface ProductsPageProps {
   searchParams: Promise<{ category?: string }>;
 }
 
-// Helper Server Component to read URL searchParams inside Suspense
+// Helper Server Component to read URL searchParams and fetch products inside Suspense
 async function ProductsContent({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
   const initialCategory = params.category || "All";
+  const products = await getAllProducts();
 
   return (
     <ProductList
-      products={sampleProducts}
+      products={products}
       initialCategory={initialCategory}
     />
   );
