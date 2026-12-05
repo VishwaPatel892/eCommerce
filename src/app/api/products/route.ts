@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import ProductModel from "@/models/Product";
 
@@ -36,9 +37,20 @@ export async function GET(request: NextRequest) {
 }
 
 // POST /api/products
-// Creates a new product in MongoDB
+// Creates a new product in MongoDB (ADMIN only)
 export async function POST(request: NextRequest) {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (session.user.role !== "ADMIN") {
+      return NextResponse.json(
+        { error: "Forbidden: Admin access required" },
+        { status: 403 }
+      );
+    }
+
     await connectToDatabase();
 
     const body = await request.json();

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
+import { auth } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import ProductModel from "@/models/Product";
 
@@ -35,9 +36,20 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 }
 
 // PUT /api/products/[id]
-// Updates an existing product by its MongoDB _id
+// Updates an existing product by its MongoDB _id (ADMIN only)
 export async function PUT(request: NextRequest, context: RouteContext) {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (session.user.role !== "ADMIN") {
+      return NextResponse.json(
+        { error: "Forbidden: Admin access required" },
+        { status: 403 }
+      );
+    }
+
     const { id } = await context.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -67,9 +79,20 @@ export async function PUT(request: NextRequest, context: RouteContext) {
 }
 
 // DELETE /api/products/[id]
-// Deletes a product by its MongoDB _id
+// Deletes a product by its MongoDB _id (ADMIN only)
 export async function DELETE(_request: NextRequest, context: RouteContext) {
   try {
+    const session = await auth();
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    if (session.user.role !== "ADMIN") {
+      return NextResponse.json(
+        { error: "Forbidden: Admin access required" },
+        { status: 403 }
+      );
+    }
+
     const { id } = await context.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
