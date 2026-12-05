@@ -1,10 +1,11 @@
 "use client";
 
 // Navbar is a Client Component because it uses React state (useState)
-// for the mobile menu toggle and usePathname() to highlight the active link.
+// for the mobile menu toggle, usePathname() for active links, and useSession() for auth state.
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -14,11 +15,9 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  // Track whether the mobile dropdown menu is open or closed
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  // Get the current URL path (for example: "/", "/products", "/cart")
   const pathname = usePathname();
+  const { data: session } = useSession();
 
   function toggleMenu() {
     setIsMenuOpen(!isMenuOpen);
@@ -26,6 +25,11 @@ export default function Navbar() {
 
   function closeMenu() {
     setIsMenuOpen(false);
+  }
+
+  function handleLogout() {
+    closeMenu();
+    signOut({ callbackUrl: "/" });
   }
 
   return (
@@ -60,15 +64,51 @@ export default function Navbar() {
             );
           })}
 
-          <Link
-            href="/login"
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-          >
-            Login
-          </Link>
+          {session?.user ? (
+            <div className="flex items-center gap-4">
+              {session.user.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  className="text-sm font-medium text-purple-600 hover:underline"
+                >
+                  Admin
+                </Link>
+              )}
+
+              <Link
+                href="/profile"
+                className="text-sm font-medium text-gray-700 hover:text-blue-600"
+              >
+                Hi, {session.user.name}
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <Link
+                href="/login"
+                className="text-sm font-medium text-gray-700 hover:text-blue-600"
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              >
+                Register
+              </Link>
+            </div>
+          )}
         </div>
 
-        {/* Mobile Menu Button (visible only on small screens) */}
+        {/* Mobile Menu Button */}
         <button
           type="button"
           onClick={toggleMenu}
@@ -102,13 +142,52 @@ export default function Navbar() {
               );
             })}
 
-            <Link
-              href="/login"
-              onClick={closeMenu}
-              className="mt-1 inline-block rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700"
-            >
-              Login
-            </Link>
+            {session?.user ? (
+              <>
+                {session.user.role === "ADMIN" && (
+                  <Link
+                    href="/admin"
+                    onClick={closeMenu}
+                    className="text-sm font-medium text-purple-600"
+                  >
+                    Admin Dashboard
+                  </Link>
+                )}
+
+                <Link
+                  href="/profile"
+                  onClick={closeMenu}
+                  className="text-sm font-medium text-gray-700"
+                >
+                  Profile ({session.user.name})
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="mt-1 rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-100"
+                >
+                  Logout
+                </button>
+              </>
+            ) : (
+              <div className="mt-1 flex flex-col gap-2">
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-100"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={closeMenu}
+                  className="rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700"
+                >
+                  Register
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
