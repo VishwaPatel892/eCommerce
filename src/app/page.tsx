@@ -1,21 +1,21 @@
-// By default, components inside src/app/ are Server Components in Next.js.
-// They run on the server and send clean HTML to the browser.
+// Server Component for the Home page (/)
+// Full Home page design will be built in Phase 3.
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8 text-center">
-      <div className="max-w-xl rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+    <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+      <div className="mx-auto max-w-xl rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
         <h1 className="text-3xl font-bold text-gray-900">
-          ShopEase E-Commerce
+          Welcome to ShopEase
         </h1>
         <p className="mt-3 text-gray-600">
-          Phase 1 complete: Next.js, TypeScript, Tailwind CSS, and the project
-          folder structure are ready.
+          Phase 2 complete: Responsive Navbar, Footer, and Root Layout are now
+          working across all pages.
         </p>
         <p className="mt-4 text-sm text-gray-500">
-          Next up: Navbar, Footer, and Layouts in Phase 2.
+          Next up: Home, Products, and Product Details in Phase 3.
         </p>
       </div>
-    </main>
+    </section>
   );
 }
