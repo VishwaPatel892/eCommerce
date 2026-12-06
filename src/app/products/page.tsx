@@ -1,62 +1,60 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import ProductList from "@/components/ProductList";
 import { getAllProducts } from "@/lib/products";
 
 interface ProductsPageProps {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; collection?: string }>;
 }
 
 async function ProductsContent({ searchParams }: ProductsPageProps) {
   await connection();
   const params = await searchParams;
-  const initialCategory = params.category || "All";
+  const initialCategory = params.category || "All Jewellery";
+  const initialCollection = params.collection || "";
   const products = await getAllProducts();
 
   return (
-    <ProductList
-      products={products}
-      initialCategory={initialCategory}
-    />
+    <>
+      {/* Editorial Shop Header */}
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#E7DDD2] pb-6 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-xs text-[#7A6A5E]">
+            <Link href="/" className="hover:text-[#B89565]">
+              Home
+            </Link>{" "}
+            / <span className="font-medium text-[#30251F]">Shop</span>
+          </p>
+          <h1 className="font-serif-luxury mt-2 text-4xl font-semibold text-[#30251F] sm:text-5xl">
+            Discover Our Jewellery
+          </h1>
+          <p className="mt-2 text-sm text-[#6B5B50]">
+            Timeless designs, crafted to become part of your story.
+          </p>
+        </div>
+
+        <span className="w-fit rounded-full border border-[#E7DDD2] bg-[#FFFCF8] px-4 py-1.5 text-xs font-semibold text-[#30251F]">
+          {products.length} Pieces Available
+        </span>
+      </div>
+
+      <ProductList
+        products={products}
+        initialCategory={initialCategory}
+        initialCollection={initialCollection}
+      />
+    </>
   );
 }
 
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      {/* Collections Hero Banner */}
-      <div className="mb-6 grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E8DDD0] bg-[#E8D8C6] md:grid-cols-2">
-        <div className="flex flex-col justify-center px-8 py-8 sm:px-10">
-          <h1 className="font-serif-luxury text-3xl font-semibold text-[#2C221E] sm:text-4xl">
-            Our Collections
-          </h1>
-          <p className="mt-2 text-sm text-[#6B5B50]">
-            Discover pieces that speak elegance.
-          </p>
-        </div>
-
-        <div className="relative min-h-[160px]">
-          <Image
-            src="/images/jewellery/ring-box-banner.jpg"
-            alt="AURELLE Ring Box"
-            fill
-            className="object-cover"
-          />
-        </div>
-      </div>
-
-      {/* Breadcrumb */}
-      <p className="mb-6 text-xs text-[#7A6A5E]">
-        <Link href="/" className="hover:text-[#6E4E37]">
-          Home
-        </Link>{" "}
-        &gt; <span className="font-medium text-[#2C221E]">Shop</span>
-      </p>
-
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Suspense
-        fallback={<p className="text-sm text-[#7A6A5E]">Loading jewels...</p>}
+        fallback={
+          <p className="text-sm text-[#7A6A5E]">Loading jewellery catalog...</p>
+        }
       >
         <ProductsContent searchParams={searchParams} />
       </Suspense>

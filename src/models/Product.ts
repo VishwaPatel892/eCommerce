@@ -37,9 +37,18 @@ const productSchema = new Schema(
       default: "Diamond",
       trim: true,
     },
+    collection: {
+      type: String,
+      default: "classics",
+      trim: true,
+    },
+    badge: {
+      type: String,
+      enum: ["New Arrival", "Bestseller"],
+    },
     image: {
       type: String,
-      default: "/images/jewellery/diamond-solitaire.jpg",
+      default: "/images/jewellery/ring-pave-solitaire.jpg",
     },
     images: {
       type: [String],

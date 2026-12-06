@@ -14,6 +14,8 @@ function formatProduct(doc: {
   category: string;
   metal?: string;
   stone?: string;
+  collection?: string;
+  badge?: "New Arrival" | "Bestseller";
   image: string;
   images?: string[];
   stock: number;
@@ -29,6 +31,8 @@ function formatProduct(doc: {
     category: doc.category,
     metal: doc.metal || "Gold",
     stone: doc.stone || "Diamond",
+    collection: doc.collection || "classics",
+    badge: doc.badge,
     image: doc.image,
     images: doc.images && doc.images.length > 0 ? doc.images : [doc.image],
     stock: doc.stock,

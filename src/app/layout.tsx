@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AuthProvider from "@/components/AuthProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -24,7 +19,8 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: "AURELLE — Fine Jewellery Store",
-  description: "Timeless. Elegant. Yours. Discover extraordinary fine jewellery.",
+  description:
+    "Timeless. Elegant. Yours. Discover extraordinary fine jewellery crafted to last.",
 };
 
 // RootLayout wraps every page in the application with the AURELLE Navbar and Footer.
@@ -36,13 +32,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#FAF5EF] text-[#2C221E]">
+      <body className="flex min-h-full flex-col bg-[#F8F3ED] text-[#30251F]">
         <AuthProvider>
           <Suspense
             fallback={
-              <div className="h-16 border-b border-[#E8DDD0] bg-[#FAF5EF]" />
+              <div className="h-16 border-b border-[#E7DDD2] bg-[#F8F3ED]" />
             }
           >
             <Navbar />

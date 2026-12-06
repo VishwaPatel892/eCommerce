@@ -12,7 +12,7 @@ import { useWishlistStore } from "@/store/useWishlistStore";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Shop", href: "/products" },
-  { name: "Collections", href: "/products?category=Rings" },
+  { name: "Collections", href: "/collections" },
   { name: "About", href: "/#about" },
 ];
 

@@ -9,6 +9,8 @@ export interface Product {
   category: string;
   metal?: string;
   stone?: string;
+  collection?: string;
+  badge?: "New Arrival" | "Bestseller";
   image: string;
   images?: string[];
   stock: number;

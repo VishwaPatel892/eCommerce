@@ -13,11 +13,11 @@ const collections = [
 ];
 
 const instagramPhotos = [
-  "/images/jewellery/model-square.jpg",
-  "/images/jewellery/pearl-drop-earrings.jpg",
-  "/images/jewellery/solitaire-ring.jpg",
-  "/images/jewellery/teardrop-pendant.jpg",
-  "/images/jewellery/aurelle-gift-box.jpg",
+  "/images/jewellery/hero-model.jpg",
+  "/images/jewellery/earrings-pearl-drop.jpg",
+  "/images/jewellery/ring-silk-solitaire.jpg",
+  "/images/jewellery/necklace-solitaire-pendant.jpg",
+  "/images/jewellery/earrings-diamond-studs.jpg",
 ];
 
 // Async Server Component that loads featured jewels from MongoDB (or fallback)
@@ -78,7 +78,7 @@ export default function HomePage() {
             Explore Our Collections
           </h2>
           <Link
-            href="/products"
+            href="/collections"
             className="text-sm font-medium text-[#6E4E37] hover:underline"
           >
             View All &rarr;
