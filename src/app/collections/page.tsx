@@ -75,7 +75,7 @@ const editorialCollections = [
     title: "THE GIFTING COLLECTION",
     description:
       "Jewellery for birthdays, anniversaries, and milestones—presented in our signature champagne keepsake box.",
-    image: "/images/jewellery/necklace-station-drop.jpg",
+    image: "/images/jewellery/gifting.png",
   },
 ];
 
@@ -122,7 +122,7 @@ export default function CollectionsPage() {
 
           <div className="relative min-h-[340px] md:col-span-6 md:min-h-[480px]">
             <Image
-              src="/images/jewellery/hero-model.jpg"
+              src="/images/jewellery/collections-hero.jpg"
               alt="Curated For You — AURELLE Fine Jewellery"
               fill
               priority

@@ -1,35 +1,124 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 
-// Footer is a Server Component displaying AURELLE brand details and quick links.
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  function handleSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail("");
+  }
+
   return (
-    <footer className="border-t border-[#E8DDD0] bg-[#F3ECE2]">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-[#6B5B50] sm:flex-row sm:px-6">
-        <div>
-          <span className="font-serif-luxury text-lg font-semibold tracking-[0.2em] text-[#2C221E]">
-            AURELLE
-          </span>
-          <p className="mt-1 text-xs text-[#7A6A5E]">
-            Timeless. Elegant. Yours. &copy; 2026 AURELLE Fine Jewellery.
-          </p>
+    <footer className="border-t border-[#E7DDD2] bg-[#E9D8C5]/60 text-[#30251F]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+          {/* Brand Column */}
+          <div>
+            <span className="font-serif-luxury text-2xl font-semibold tracking-[0.22em] text-[#30251F]">
+              AURELLE
+            </span>
+            <p className="mt-2 text-xs leading-relaxed text-[#5C493E]">
+              Timeless. Elegant. Yours. Fine jewellery designed to celebrate
+              every meaningful moment.
+            </p>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-xs font-semibold text-[#6E4E37] hover:underline"
+            >
+              Instagram (@aurelle) &rarr;
+            </a>
+          </div>
+
+          {/* Explore Links */}
+          <div>
+            <h3 className="text-xs font-semibold tracking-wider text-[#30251F] uppercase">
+              Explore
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs text-[#5C493E]">
+              <li>
+                <Link href="/products" className="hover:text-[#B89565]">
+                  Shop
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections" className="hover:text-[#B89565]">
+                  Collections
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-[#B89565]">
+                  About Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Customer Care */}
+          <div>
+            <h3 className="text-xs font-semibold tracking-wider text-[#30251F] uppercase">
+              Customer Care
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs text-[#5C493E]">
+              <li>
+                <Link href="/profile" className="hover:text-[#B89565]">
+                  Contact &amp; Account
+                </Link>
+              </li>
+              <li>
+                <Link href="/orders" className="hover:text-[#B89565]">
+                  Shipping and Returns
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-[#B89565]">
+                  Privacy Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Newsletter Subscription */}
+          <div>
+            <h3 className="text-xs font-semibold tracking-wider text-[#30251F] uppercase">
+              Newsletter
+            </h3>
+            <p className="mt-2 text-xs text-[#5C493E]">
+              Receive private previews of new collections and gifting edits.
+            </p>
+            <form onSubmit={handleSubscribe} className="mt-3 flex gap-2">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your email"
+                className="w-full rounded-lg border border-[#D8CBB8] bg-[#FFFCF8] px-3 py-2 text-xs text-[#30251F] focus:border-[#B89565] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-lg bg-[#30251F] px-3.5 py-2 text-xs font-semibold text-[#F8F3ED] hover:bg-[#B89565]"
+              >
+                Join
+              </button>
+            </form>
+            {subscribed && (
+              <p className="mt-2 text-xs font-medium text-green-700">
+                Thank you for subscribing to AURELLE.
+              </p>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6">
-          <Link href="/" className="hover:text-[#6E4E37]">
-            Home
-          </Link>
-          <Link href="/products" className="hover:text-[#6E4E37]">
-            Shop
-          </Link>
-          <Link href="/wishlist" className="hover:text-[#6E4E37]">
-            Wishlist
-          </Link>
-          <Link href="/cart" className="hover:text-[#6E4E37]">
-            Cart
-          </Link>
-          <Link href="/login" className="hover:text-[#6E4E37]">
-            Account
-          </Link>
+        <div className="mt-10 border-t border-[#D8CBB8] pt-6 text-center text-xs text-[#5C493E]">
+          &copy; 2026 AURELLE Fine Jewellery. All rights reserved.
         </div>
       </div>
     </footer>

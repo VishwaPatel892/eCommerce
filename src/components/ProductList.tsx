@@ -18,6 +18,7 @@ const categoryOptions = [
   "Bracelets",
   "Pendants",
   "Bangles",
+  "Gifting Sets",
 ];
 
 const materialOptions = ["All", "Gold", "Silver", "Diamond", "Pearl"];

@@ -13,7 +13,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Shop", href: "/products" },
   { name: "Collections", href: "/collections" },
-  { name: "About", href: "/#about" },
+  { name: "About", href: "/about" },
 ];
 
 export default function Navbar() {
