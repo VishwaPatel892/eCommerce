@@ -6,10 +6,10 @@ import ProductCard from "@/components/ProductCard";
 import { getAllProducts } from "@/lib/products";
 
 const collections = [
-  { name: "Rings", image: "/images/jewellery/diamond-solitaire.jpg" },
-  { name: "Necklaces", image: "/images/jewellery/teardrop-pendant.jpg" },
-  { name: "Earrings", image: "/images/jewellery/pearl-drop-earrings.jpg" },
-  { name: "Bracelets", image: "/images/jewellery/gold-tennis-bracelet.jpg" },
+  { name: "Rings", image: "/images/jewellery/ring-pave-solitaire.jpg" },
+  { name: "Necklaces", image: "/images/jewellery/necklace-marquise-pear.jpg" },
+  { name: "Earrings", image: "/images/jewellery/earrings-marquise-pear.jpg" },
+  { name: "Bracelets", image: "/images/jewellery/bracelet-classic-tennis.jpg" },
 ];
 
 const instagramPhotos = [
