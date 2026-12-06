@@ -5,17 +5,6 @@
 <br/>
 
 ### THE ART OF TIMELESS ELEGANCE
-
-*Jewellery that tells your story.*
-
-**✦ LUXURY · ELEGANCE · CRAFTSMANSHIP ✦**
-
-<br/>
-
-[![Live Website](https://img.shields.io/badge/EXPLORE_AURELLE-30251F?style=for-the-badge&labelColor=F8F4EF)](https://e-commerce-self-two-83.vercel.app/)
-[![Next.js](https://img.shields.io/badge/NEXT.JS-16-30251F?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
-
 <br/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=19&duration=3500&pause=1200&color=B89562&center=true&vCenter=true&width=700&height=45&lines=WHERE+BEAUTY+MEETS+INDIVIDUALITY;DISCOVER+YOUR+KIND+OF+ELEGANCE;TIMELESS+DESIGNS%2C+MODERN+EXPERIENCE" alt="Aurelle animated tagline"/>
@@ -26,7 +15,7 @@
 
 <div align="center">
 
-## ✦ ABOUT AURELLE ✦
+## ABOUT AURELLE 
 
 </div>
 
@@ -44,40 +33,15 @@ From an elegant storefront to curated collections and a seamless shopping interf
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=23&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=50&lines=DISCOVER+THE+WORLD+OF+AURELLE;EXPLORE+THE+ART+OF+ELEGANCE;EVERY+DETAIL+MATTERS" alt="Animated experience heading"/>
-
-<br/>
 
 <img src="docs/aurelle-experience-theme.gif" width="100%" alt="The Aurelle Experience"/>
 
 
 
-## ✦ EXPLORE THE FEATURES ✦
-
-- **Elegant Homepage** — A premium storefront with editorial-style visuals.
-- **Shop** — A dedicated space to explore jewellery products.
-- **Collections** — Curated collections presented through a refined interface.
-- **Gifting** — A dedicated gifting section.
-- **Search** — A search entry point for discovering products.
-- **Wishlist** — A dedicated favourite-items experience.
-- **Shopping Bag** — Easy access to the shopping bag.
-- **Orders** — A dedicated orders section.
-- **Account Navigation** — User account and login/logout interface.
-- **Responsive UI** — A modern interface designed for different screen sizes.
-
 ---
 
 
-**Visual principles**
 
-- Elegant serif-inspired typography.
-- Warm, neutral backgrounds.
-- Champagne-gold accents.
-- Premium jewellery imagery.
-- Spacious layouts and clean navigation.
-- Minimal and refined visual elements.
-
----
 
 ## ✦ TECHNOLOGY STACK ✦
 
@@ -91,25 +55,12 @@ From an elegant storefront to curated collections and a seamless shopping interf
 
 </div>
 
-| TECHNOLOGY | PURPOSE |
-|:---|:---|
-| Next.js 16 | Application framework |
-| React 19 | User interface |
-| TypeScript | Type safety |
-| Tailwind CSS 4 | Styling |
-| MongoDB | Database |
-| Mongoose | Database modelling |
-| NextAuth | Authentication |
-| Zustand | State management |
-| Zod | Schema validation |
-| React Hook Form | Form management |
 
-*Technology versions should be checked against the current `package.json` and lockfile.*
+
 
 ---
 
-## ✦ PROJECT ARCHITECTURE ✦
-
+##  PROJECT ARCHITECTURE 
 <div align="center">
 
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=23&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=50&lines=EXPLORE+THE+ARCHITECTURE;EVERY+DETAIL+HAS+ITS+PLACE;THE+STRUCTURE+OF+AURELLE" alt="Animated architecture heading"/>
@@ -146,11 +97,11 @@ AURELLE/
 └── README.md
 ```
 
-*The tree shows the project-level layout; consult the repository for the current internal folder structure.*
+
 
 ---
 
-## ✦ GETTING STARTED ✦
+## GETTING STARTED 
 
 Follow these steps to run Aurelle locally.
 
