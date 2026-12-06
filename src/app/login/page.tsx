@@ -8,7 +8,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-// Simple Zod validation schema for the login form
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
@@ -46,21 +45,22 @@ export default function LoginPage() {
       return;
     }
 
-    // Redirect to Home page and refresh session state
     router.push("/");
     router.refresh();
   }
 
   return (
-    <section className="mx-auto max-w-md px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8">
-        <h1 className="text-2xl font-bold text-gray-900">Login</h1>
-        <p className="mt-1 text-sm text-gray-600">
-          Sign in to your ShopEase account.
+    <section className="mx-auto max-w-md px-4 py-14 sm:px-6">
+      <div className="rounded-3xl border border-[#E8DDD0] bg-[#FDFBF7] p-6 shadow-xs sm:p-8">
+        <h1 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+          Welcome Back
+        </h1>
+        <p className="mt-1 text-sm text-[#6B5B50]">
+          Sign in to your AURELLE account.
         </p>
 
         {serverError && (
-          <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <div className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">
             {serverError}
           </div>
         )}
@@ -69,7 +69,7 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-xs font-semibold text-[#4A3B32]"
             >
               Email
             </label>
@@ -78,7 +78,7 @@ export default function LoginPage() {
               type="email"
               {...register("email")}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm text-[#2C221E] focus:border-[#6E4E37] focus:outline-none"
             />
             {errors.email && (
               <p className="mt-1 text-xs text-red-600">
@@ -90,7 +90,7 @@ export default function LoginPage() {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-xs font-semibold text-[#4A3B32]"
             >
               Password
             </label>
@@ -99,7 +99,7 @@ export default function LoginPage() {
               type="password"
               {...register("password")}
               placeholder="••••••"
-              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm text-[#2C221E] focus:border-[#6E4E37] focus:outline-none"
             />
             {errors.password && (
               <p className="mt-1 text-xs text-red-600">
@@ -111,16 +111,19 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:bg-blue-300"
+            className="w-full rounded-xl bg-[#6E4E37] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#593D2A] disabled:bg-[#C6B4A4]"
           >
-            {isLoading ? "Logging in..." : "Login"}
+            {isLoading ? "Signing in..." : "Login"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
-          Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-medium text-blue-600 hover:underline">
-            Register here
+        <p className="mt-6 text-center text-sm text-[#6B5B50]">
+          New to AURELLE?{" "}
+          <Link
+            href="/register"
+            className="font-semibold text-[#6E4E37] hover:underline"
+          >
+            Create an account
           </Link>
         </p>
       </div>

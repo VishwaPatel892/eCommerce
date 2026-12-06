@@ -1,13 +1,16 @@
-// Simple TypeScript interfaces for our E-Commerce application.
-// Using interfaces helps TypeScript check that our data has the right shape.
+// Simple TypeScript interfaces for our AURELLE Jewellery E-Commerce application.
 
 export interface Product {
   _id: string;
   name: string;
   description: string;
   price: number;
+  originalPrice?: number;
   category: string;
+  metal?: string;
+  stone?: string;
   image: string;
+  images?: string[];
   stock: number;
   rating?: number;
   numReviews?: number;
@@ -19,6 +22,8 @@ export interface CartItem {
   price: number;
   image: string;
   quantity: number;
+  metal?: string;
+  size?: string;
 }
 
 export interface User {

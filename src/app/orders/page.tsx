@@ -1,7 +1,9 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { formatINR } from "@/lib/formatPrice";
 import { connectToDatabase } from "@/lib/mongodb";
 import OrderModel from "@/models/Order";
 
@@ -11,6 +13,7 @@ interface OrderDocument {
     productId: string;
     name: string;
     price: number;
+    image?: string;
     quantity: number;
   }[];
   shippingAddress: {
@@ -25,7 +28,16 @@ interface OrderDocument {
   createdAt: Date;
 }
 
-// Helper Server Component that fetches the logged-in user's orders
+function getStatusBadgeClass(status: string) {
+  if (status === "Delivered") {
+    return "rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800";
+  }
+  if (status === "Shipped") {
+    return "rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800";
+  }
+  return "rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800";
+}
+
 async function OrdersContent() {
   const session = await auth();
 
@@ -45,84 +57,139 @@ async function OrdersContent() {
     }
   }
 
-  if (orders.length === 0) {
-    return (
-      <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-10 text-center shadow-xs">
-        <p className="text-gray-600">You have not placed any orders yet.</p>
-        <Link
-          href="/products"
-          className="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
-        >
-          Start Shopping
-        </Link>
-      </div>
-    );
-  }
-
   return (
-    <div className="mt-8 space-y-6">
-      {orders.map((order) => (
-        <div
-          key={order._id.toString()}
-          className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-4">
-            <div>
-              <p className="text-xs text-gray-500">
-                Order ID: {order._id.toString()}
-              </p>
-              <p className="text-sm text-gray-600">
-                Placed on {new Date(order.createdAt).toLocaleDateString()} &bull;{" "}
-                {order.paymentMethod}
-              </p>
-            </div>
-
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-              {order.status}
-            </span>
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+      {/* Left Account Sidebar */}
+      <aside className="h-fit rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-6 shadow-xs">
+        <div className="flex flex-col items-center border-b border-[#E8DDD0] pb-4 text-center">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EFE5D8] font-serif-luxury text-xl font-bold text-[#6E4E37]">
+            {(session.user.name || "A")[0].toUpperCase()}
           </div>
-
-          <div className="mt-4 space-y-2 text-sm">
-            {order.items.map((item, idx) => (
-              <div
-                key={`${item.productId}-${idx}`}
-                className="flex justify-between text-gray-700"
-              >
-                <span>
-                  {item.name} &times; {item.quantity}
-                </span>
-                <span className="font-medium">
-                  ${(item.price * item.quantity).toFixed(2)}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-gray-100 pt-4 text-sm">
-            <span className="text-gray-600">
-              Ship to: {order.shippingAddress.fullName},{" "}
-              {order.shippingAddress.city}
-            </span>
-            <span className="text-base font-bold text-gray-900">
-              Total: ${order.totalAmount.toFixed(2)}
-            </span>
-          </div>
+          <p className="mt-3 font-semibold text-[#2C221E]">
+            {session.user.name}
+          </p>
+          <p className="text-xs text-[#7A6A5E]">{session.user.email}</p>
         </div>
-      ))}
+
+        <nav className="mt-4 flex flex-col gap-2 text-sm">
+          <Link
+            href="/orders"
+            className="rounded-lg bg-[#EFE5D8] px-3 py-2 font-semibold text-[#6E4E37]"
+          >
+            My Orders
+          </Link>
+          <Link
+            href="/wishlist"
+            className="rounded-lg px-3 py-2 text-[#5A4B42] hover:bg-[#EFE5D8]"
+          >
+            Wishlist
+          </Link>
+          <Link
+            href="/profile"
+            className="rounded-lg px-3 py-2 text-[#5A4B42] hover:bg-[#EFE5D8]"
+          >
+            Account Profile
+          </Link>
+        </nav>
+      </aside>
+
+      {/* Right Orders List */}
+      <div className="md:col-span-3">
+        <h1 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+          My Orders
+        </h1>
+        <p className="mt-1 text-sm text-[#6B5B50]">
+          Track your jewellery orders and delivery status.
+        </p>
+
+        {orders.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-10 text-center shadow-xs">
+            <p className="text-[#6B5B50]">You have not placed any orders yet.</p>
+            <Link
+              href="/products"
+              className="mt-4 inline-block rounded-full bg-[#6E4E37] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#593D2A]"
+            >
+              Explore Collections
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-6 space-y-4">
+            {orders.map((order) => {
+              const firstImage =
+                order.items[0]?.image || "/images/jewellery/solitaire-ring.jpg";
+
+              return (
+                <div
+                  key={order._id.toString()}
+                  className="rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-5 shadow-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8DDD0] pb-4">
+                    <div className="flex items-center gap-4">
+                      <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-[#E8DDD0] bg-[#F2E9DD]">
+                        <Image
+                          src={firstImage}
+                          alt="Ordered item"
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                      <div>
+                        <p className="text-sm font-semibold text-[#2C221E]">
+                          Order #{order._id.toString().slice(-6).toUpperCase()}
+                        </p>
+                        <p className="text-xs text-[#7A6A5E]">
+                          Placed on{" "}
+                          {new Date(order.createdAt).toLocaleDateString()} &bull;{" "}
+                          {order.paymentMethod}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className={getStatusBadgeClass(order.status)}>
+                      {order.status}
+                    </span>
+                  </div>
+
+                  <div className="mt-3 space-y-1.5 text-sm">
+                    {order.items.map((item, idx) => (
+                      <div
+                        key={`${item.productId}-${idx}`}
+                        className="flex justify-between text-[#4A3B32]"
+                      >
+                        <span>
+                          {item.name} &times; {item.quantity}
+                        </span>
+                        <span className="font-medium text-[#2C221E]">
+                          {formatINR(item.price * item.quantity)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8DDD0] pt-3 text-sm">
+                    <span className="text-xs text-[#7A6A5E]">
+                      Ship to: {order.shippingAddress.fullName},{" "}
+                      {order.shippingAddress.city}
+                    </span>
+                    <span className="font-bold text-[#2C221E]">
+                      Total: {formatINR(order.totalAmount)}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
 
 export default function OrdersPage() {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="text-3xl font-bold text-gray-900">My Orders</h1>
-      <p className="mt-1 text-sm text-gray-600">
-        View your order history and current delivery status.
-      </p>
-
+    <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Suspense
-        fallback={<p className="mt-6 text-gray-500">Loading orders...</p>}
+        fallback={<p className="text-sm text-[#7A6A5E]">Loading orders...</p>}
       >
         <OrdersContent />
       </Suspense>

@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { connection } from "next/server";
 import ProductList from "@/components/ProductList";
 import { getAllProducts } from "@/lib/products";
@@ -7,7 +9,6 @@ interface ProductsPageProps {
   searchParams: Promise<{ category?: string }>;
 }
 
-// Helper Server Component to read URL searchParams and fetch products inside Suspense
 async function ProductsContent({ searchParams }: ProductsPageProps) {
   await connection();
   const params = await searchParams;
@@ -22,18 +23,41 @@ async function ProductsContent({ searchParams }: ProductsPageProps) {
   );
 }
 
-// ProductsPage displays all products with search and category filtering.
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">All Products</h1>
-        <p className="mt-1 text-gray-600">
-          Browse our collection or filter by category and name.
-        </p>
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Collections Hero Banner */}
+      <div className="mb-6 grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E8DDD0] bg-[#E8D8C6] md:grid-cols-2">
+        <div className="flex flex-col justify-center px-8 py-8 sm:px-10">
+          <h1 className="font-serif-luxury text-3xl font-semibold text-[#2C221E] sm:text-4xl">
+            Our Collections
+          </h1>
+          <p className="mt-2 text-sm text-[#6B5B50]">
+            Discover pieces that speak elegance.
+          </p>
+        </div>
+
+        <div className="relative min-h-[160px]">
+          <Image
+            src="/images/jewellery/ring-box-banner.jpg"
+            alt="AURELLE Ring Box"
+            fill
+            className="object-cover"
+          />
+        </div>
       </div>
 
-      <Suspense fallback={<p className="text-gray-500">Loading products...</p>}>
+      {/* Breadcrumb */}
+      <p className="mb-6 text-xs text-[#7A6A5E]">
+        <Link href="/" className="hover:text-[#6E4E37]">
+          Home
+        </Link>{" "}
+        &gt; <span className="font-medium text-[#2C221E]">Shop</span>
+      </p>
+
+      <Suspense
+        fallback={<p className="text-sm text-[#7A6A5E]">Loading jewels...</p>}
+      >
         <ProductsContent searchParams={searchParams} />
       </Suspense>
     </section>

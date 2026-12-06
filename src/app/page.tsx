@@ -1,17 +1,26 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import ProductCard from "@/components/ProductCard";
 import { getAllProducts } from "@/lib/products";
 
-const categories = [
-  { name: "Electronics", description: "Headphones, keyboards, and gadgets" },
-  { name: "Clothing", description: "Everyday shirts, jackets, and apparel" },
-  { name: "Accessories", description: "Backpacks, bottles, and essentials" },
-  { name: "Home", description: "Desk lamps, mugs, and home gear" },
+const collections = [
+  { name: "Rings", image: "/images/jewellery/diamond-solitaire.jpg" },
+  { name: "Necklaces", image: "/images/jewellery/teardrop-pendant.jpg" },
+  { name: "Earrings", image: "/images/jewellery/pearl-drop-earrings.jpg" },
+  { name: "Bracelets", image: "/images/jewellery/gold-tennis-bracelet.jpg" },
 ];
 
-// Async Server Component that loads featured products from MongoDB (or fallback)
+const instagramPhotos = [
+  "/images/jewellery/model-square.jpg",
+  "/images/jewellery/pearl-drop-earrings.jpg",
+  "/images/jewellery/solitaire-ring.jpg",
+  "/images/jewellery/teardrop-pendant.jpg",
+  "/images/jewellery/aurelle-gift-box.jpg",
+];
+
+// Async Server Component that loads featured jewels from MongoDB (or fallback)
 async function FeaturedProducts() {
   await connection();
   const products = await getAllProducts();
@@ -26,84 +35,162 @@ async function FeaturedProducts() {
   );
 }
 
-// HomePage is a Server Component that renders the hero section,
-// category links, and featured products.
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      {/* Hero Section */}
-      <section className="rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-14 text-center text-white shadow-sm sm:px-12">
-        <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide uppercase">
-          New Collection 2026
-        </span>
-        <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-          Everything You Need, All in One Place
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-blue-100">
-          Explore quality electronics, clothing, accessories, and home essentials
-          at student-friendly prices.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/products"
-            className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-blue-600 shadow-xs transition-colors hover:bg-blue-50"
-          >
-            Shop All Products
-          </Link>
-          <Link
-            href="/cart"
-            className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
-          >
-            View Cart
-          </Link>
-        </div>
-      </section>
-
-      {/* Categories Section */}
-      <section className="mt-12">
-        <h2 className="text-2xl font-bold text-gray-900">Shop by Category</h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category) => (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Hero Banner */}
+      <section className="grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E8DDD0] bg-[#EFE5D8] md:grid-cols-2">
+        <div className="flex flex-col justify-center px-8 py-12 sm:px-12">
+          <span className="font-serif-luxury text-sm font-semibold tracking-[0.25em] text-[#6E4E37] uppercase">
+            AURELLE
+          </span>
+          <h1 className="font-serif-luxury mt-3 text-4xl leading-tight font-semibold text-[#2C221E] sm:text-5xl">
+            An Edit of Extraordinary Jewels
+          </h1>
+          <p className="mt-3 text-base text-[#6B5B50]">
+            Timeless. Elegant. Yours.
+          </p>
+          <div className="mt-7">
             <Link
-              key={category.name}
-              href={`/products?category=${category.name}`}
-              className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+              href="/products"
+              className="inline-flex items-center gap-2 rounded-full bg-[#6E4E37] px-6 py-3 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#593D2A]"
             >
-              <h3 className="text-lg font-semibold text-gray-900">
-                {category.name}
-              </h3>
-              <p className="mt-1 text-sm text-gray-600">
-                {category.description}
-              </p>
-              <span className="mt-3 inline-block text-xs font-semibold text-blue-600">
-                Browse &rarr;
-              </span>
+              Explore Collection &rarr;
             </Link>
-          ))}
+          </div>
+        </div>
+
+        <div className="relative min-h-[320px] md:min-h-[420px]">
+          <Image
+            src="/images/jewellery/hero-model.jpg"
+            alt="AURELLE Fine Jewellery Model"
+            fill
+            priority
+            className="object-cover object-center"
+          />
         </div>
       </section>
 
-      {/* Featured Products Section */}
+      {/* Explore Our Collections */}
       <section className="mt-12">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-900">
-            Featured Products
+          <h2 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+            Explore Our Collections
           </h2>
           <Link
             href="/products"
-            className="text-sm font-medium text-blue-600 hover:underline"
+            className="text-sm font-medium text-[#6E4E37] hover:underline"
           >
             View All &rarr;
           </Link>
         </div>
 
+        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {collections.map((item) => (
+            <Link
+              key={item.name}
+              href={`/products?category=${item.name}`}
+              className="group relative aspect-square overflow-hidden rounded-2xl border border-[#E8DDD0] bg-white shadow-xs"
+            >
+              <Image
+                src={item.image}
+                alt={item.name}
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2C221E]/75 via-[#2C221E]/25 to-transparent p-4">
+                <span className="font-serif-luxury text-xl font-semibold text-white">
+                  {item.name}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Editorial Story Section */}
+      <section
+        id="about"
+        className="mt-12 grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E8DDD0] bg-[#FDFBF7] md:grid-cols-2"
+      >
+        <div className="relative min-h-[260px]">
+          <Image
+            src="/images/jewellery/solitaire-ring.jpg"
+            alt="Crafted with Love"
+            fill
+            className="object-cover"
+          />
+        </div>
+
+        <div className="flex flex-col justify-center p-8 sm:p-12">
+          <h2 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+            Crafted with Love, Designed for Forever
+          </h2>
+          <p className="mt-3 leading-relaxed text-[#6B5B50]">
+            At AURELLE, we blend timeless craftsmanship with modern elegance.
+            Every solitaire, pearl, and gold setting is thoughtfully finished to
+            celebrate your most cherished moments.
+          </p>
+          <div className="mt-6">
+            <Link
+              href="/products"
+              className="text-sm font-semibold text-[#6E4E37] hover:underline"
+            >
+              Learn More &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Jewels */}
+      <section className="mt-12">
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+            Featured Jewels
+          </h2>
+          <Link
+            href="/products"
+            className="text-sm font-medium text-[#6E4E37] hover:underline"
+          >
+            Shop All &rarr;
+          </Link>
+        </div>
+
         <Suspense
           fallback={
-            <p className="mt-6 text-gray-500">Loading featured products...</p>
+            <p className="mt-6 text-sm text-[#7A6A5E]">
+              Loading featured jewels...
+            </p>
           }
         >
           <FeaturedProducts />
         </Suspense>
+      </section>
+
+      {/* Instagram Strip */}
+      <section className="mt-14">
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif-luxury text-2xl font-semibold text-[#2C221E]">
+            Follow Us on Instagram
+          </h2>
+          <span className="text-sm font-medium text-[#7A6A5E]">@aurelle</span>
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {instagramPhotos.map((src, index) => (
+            <div
+              key={src}
+              className="relative aspect-square overflow-hidden rounded-xl border border-[#E8DDD0]"
+            >
+              <Image
+                src={src}
+                alt={`AURELLE gallery ${index + 1}`}
+                fill
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

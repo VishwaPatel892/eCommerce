@@ -1,76 +1,85 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Product } from "@/types";
+import { formatINR } from "@/lib/formatPrice";
+import { useWishlistStore } from "@/store/useWishlistStore";
 
 interface ProductCardProps {
   product: Product;
 }
 
-// Reusable card component to display a single product in a grid.
+// Reusable luxury jewellery card with wishlist heart toggle.
 export default function ProductCard({ product }: ProductCardProps) {
-  const isInStock = product.stock > 0;
+  const toggleWishlist = useWishlistStore((state) => state.toggleWishlist);
+  const wishlistItems = useWishlistStore((state) => state.items);
+  const isSaved = wishlistItems.some((item) => item._id === product._id);
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
+      {/* Wishlist Heart Button */}
+      <button
+        type="button"
+        onClick={() => toggleWishlist(product)}
+        aria-label="Toggle wishlist"
+        suppressHydrationWarning
+        className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#6E4E37] shadow-xs transition-colors hover:bg-white"
+      >
+        <svg
+          className="h-4 w-4"
+          fill={isSaved ? "#6E4E37" : "none"}
+          stroke="#6E4E37"
+          strokeWidth={1.8}
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M12 20.5s-7-4.5-9-8.5C1.5 9 3.5 5.5 7 5.5c2 0 3.5 1 5 2.8 1.5-1.8 3-2.8 5-2.8 3.5 0 5.5 3.5 4 6.5-2 4-9 8.5-9 8.5z"
+          />
+        </svg>
+      </button>
+
+      {/* Product Image */}
       <Link
         href={`/products/${product._id}`}
-        className="block overflow-hidden bg-gray-100"
+        className="relative block aspect-square overflow-hidden bg-[#F2E9DD]"
       >
         <Image
           src={product.image}
           alt={product.name}
-          width={400}
-          height={300}
-          className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          fill
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
 
+      {/* Card Body */}
       <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-            {product.category}
-          </span>
-
-          <span
-            className={
-              isInStock
-                ? "rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-700"
-                : "rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-700"
-            }
-          >
-            {isInStock ? "In Stock" : "Out of Stock"}
-          </span>
-        </div>
-
         <Link
           href={`/products/${product._id}`}
-          className="mt-2.5 text-base font-semibold text-gray-900 hover:text-blue-600"
+          className="font-serif-luxury text-lg font-semibold text-[#2C221E] hover:text-[#6E4E37]"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1 line-clamp-2 text-sm text-gray-600">
-          {product.description}
-        </p>
-
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <div>
-            <span className="text-lg font-bold text-gray-900">
-              ${product.price.toFixed(2)}
+        <div className="mt-1 flex items-center gap-2">
+          <span className="text-sm font-bold text-[#2C221E]">
+            {formatINR(product.price)}
+          </span>
+          {product.originalPrice && product.originalPrice > product.price && (
+            <span className="text-xs text-[#9B8B7E] line-through">
+              {formatINR(product.originalPrice)}
             </span>
-            {typeof product.rating === "number" && product.rating > 0 && (
-              <p className="text-xs font-medium text-amber-600">
-                ★ {product.rating.toFixed(1)}
-              </p>
-            )}
-          </div>
+          )}
+        </div>
 
-          <Link
-            href={`/products/${product._id}`}
-            className="rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-          >
-            View Details
-          </Link>
+        <div className="mt-2 flex items-center justify-between text-xs text-[#7A6A5E]">
+          <span>
+            <span className="text-amber-600">★</span>{" "}
+            {(product.rating ?? 4.8).toFixed(1)} ({product.numReviews ?? 0})
+          </span>
+          <span>{product.metal || "Gold"}</span>
         </div>
       </div>
     </div>

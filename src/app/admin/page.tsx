@@ -9,7 +9,6 @@ import UserModel from "@/models/User";
 import AdminProductManager from "@/components/AdminProductManager";
 import AdminOrderManager from "@/components/AdminOrderManager";
 
-// Helper Server Component that checks ADMIN role and loads dashboard data
 async function AdminDashboardContent() {
   const session = await auth();
 
@@ -17,17 +16,18 @@ async function AdminDashboardContent() {
     redirect("/login");
   }
 
-  // Only users with role === "ADMIN" can view the Admin Dashboard
   if (session.user.role !== "ADMIN") {
     return (
-      <div className="rounded-2xl border border-red-200 bg-white p-8 text-center shadow-xs">
-        <h1 className="text-2xl font-bold text-red-600">Access Denied</h1>
-        <p className="mt-2 text-sm text-gray-600">
+      <div className="rounded-3xl border border-red-200 bg-[#FDFBF7] p-8 text-center shadow-xs">
+        <h1 className="font-serif-luxury text-2xl font-semibold text-red-700">
+          Access Denied
+        </h1>
+        <p className="mt-2 text-sm text-[#6B5B50]">
           You must have an ADMIN role to view this dashboard.
         </p>
         <Link
           href="/"
-          className="mt-5 inline-block rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="mt-5 inline-block rounded-full bg-[#6E4E37] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#593D2A]"
         >
           Back to Home
         </Link>
@@ -52,37 +52,39 @@ async function AdminDashboardContent() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-      <p className="mt-1 text-sm text-gray-600">
-        Manage store products, inventory, and overview statistics.
+      <h1 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+        AURELLE Admin Dashboard
+      </h1>
+      <p className="mt-1 text-sm text-[#6B5B50]">
+        Manage jewellery inventory, customer orders, and store overview.
       </p>
 
-      {/* Summary Cards */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-xs">
-          <p className="text-sm font-medium text-gray-600">Total Products</p>
-          <p className="mt-1 text-3xl font-bold text-blue-600">
+        <div className="rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-5 shadow-xs">
+          <p className="text-xs font-semibold tracking-wider text-[#7A6A5E] uppercase">
+            Total Jewels
+          </p>
+          <p className="mt-1 text-3xl font-bold text-[#6E4E37]">
             {products.length}
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-xs">
-          <p className="text-sm font-medium text-gray-600">Total Orders</p>
-          <p className="mt-1 text-3xl font-bold text-green-600">{orderCount}</p>
+        <div className="rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-5 shadow-xs">
+          <p className="text-xs font-semibold tracking-wider text-[#7A6A5E] uppercase">
+            Total Orders
+          </p>
+          <p className="mt-1 text-3xl font-bold text-[#2C221E]">{orderCount}</p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-xs">
-          <p className="text-sm font-medium text-gray-600">Total Users</p>
-          <p className="mt-1 text-3xl font-bold text-purple-600">
-            {userCount}
+        <div className="rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-5 shadow-xs">
+          <p className="text-xs font-semibold tracking-wider text-[#7A6A5E] uppercase">
+            Registered Users
           </p>
+          <p className="mt-1 text-3xl font-bold text-[#2C221E]">{userCount}</p>
         </div>
       </div>
 
-      {/* Product CRUD Manager */}
       <AdminProductManager initialProducts={products} />
-
-      {/* Customer Order Management */}
       <AdminOrderManager />
     </div>
   );
@@ -92,7 +94,9 @@ export default function AdminPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Suspense
-        fallback={<p className="text-gray-500">Loading admin dashboard...</p>}
+        fallback={
+          <p className="text-sm text-[#7A6A5E]">Loading admin dashboard...</p>
+        }
       >
         <AdminDashboardContent />
       </Suspense>

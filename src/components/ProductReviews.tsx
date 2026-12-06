@@ -27,7 +27,6 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Fetch existing reviews for this product when the page loads
   useEffect(() => {
     async function loadReviews() {
       try {
@@ -37,7 +36,7 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
           setReviews(data.reviews || []);
         }
       } catch {
-        // Keep empty list if fetch fails
+        // Keep empty list
       } finally {
         setIsLoading(false);
       }
@@ -89,36 +88,37 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
   }
 
   return (
-    <div className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs md:p-8">
-      <h2 className="text-xl font-bold text-gray-900">Customer Reviews</h2>
+    <div className="mt-8 rounded-2xl border border-[#E8DDD0] bg-[#FDFBF7] p-6 shadow-xs md:p-8">
+      <h2 className="font-serif-luxury text-2xl font-semibold text-[#2C221E]">
+        Customer Reviews
+      </h2>
 
-      {/* Review Submission Form */}
-      <div className="mt-4 border-b border-gray-200 pb-6">
+      <div className="mt-4 border-b border-[#E8DDD0] pb-6">
         {session?.user ? (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <h3 className="text-sm font-semibold text-gray-800">
+            <h3 className="text-sm font-semibold text-[#4A3B32]">
               Write a Review
             </h3>
 
             {errorMessage && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              <p className="rounded-xl bg-red-50 p-3 text-sm text-red-700">
                 {errorMessage}
               </p>
             )}
             {successMessage && (
-              <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+              <p className="rounded-xl bg-green-50 p-3 text-sm text-green-700">
                 {successMessage}
               </p>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-xs font-semibold text-[#4A3B32]">
                 Rating
               </label>
               <select
                 value={rating}
                 onChange={(e) => setRating(Number(e.target.value))}
-                className="mt-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+                className="mt-1 rounded-xl border border-[#D8CBB8] bg-white px-3 py-2 text-sm text-[#2C221E]"
               >
                 <option value={5}>5 - Excellent</option>
                 <option value={4}>4 - Good</option>
@@ -129,32 +129,32 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-xs font-semibold text-[#4A3B32]">
                 Comment
               </label>
               <textarea
                 rows={3}
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                placeholder="Share your thoughts about this product..."
-                className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                placeholder="Share your thoughts about this piece..."
+                className="mt-1 w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm text-[#2C221E] focus:border-[#6E4E37] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:bg-blue-300"
+              className="rounded-xl bg-[#6E4E37] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#593D2A] disabled:bg-[#C6B4A4]"
             >
               {isSubmitting ? "Submitting..." : "Submit Review"}
             </button>
           </form>
         ) : (
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-[#6B5B50]">
             Please{" "}
             <Link
               href="/login"
-              className="font-medium text-blue-600 hover:underline"
+              className="font-semibold text-[#6E4E37] hover:underline"
             >
               login
             </Link>{" "}
@@ -163,30 +163,29 @@ export default function ProductReviews({ productId }: ProductReviewsProps) {
         )}
       </div>
 
-      {/* Reviews List */}
       <div className="mt-6 space-y-4">
         {isLoading ? (
-          <p className="text-sm text-gray-500">Loading reviews...</p>
+          <p className="text-sm text-[#7A6A5E]">Loading reviews...</p>
         ) : reviews.length === 0 ? (
-          <p className="text-sm text-gray-600">
-            No reviews yet. Be the first to review this product!
+          <p className="text-sm text-[#6B5B50]">
+            No reviews yet. Be the first to review this piece!
           </p>
         ) : (
           reviews.map((review) => (
             <div
               key={review._id}
-              className="rounded-xl border border-gray-100 bg-gray-50 p-4"
+              className="rounded-xl border border-[#E8DDD0] bg-[#FAF5EF] p-4"
             >
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-gray-900">
+                <span className="font-semibold text-[#2C221E]">
                   {review.userName}
                 </span>
                 <span className="text-xs font-semibold text-amber-600">
-                  Rating: {review.rating} / 5
+                  ★ {review.rating} / 5
                 </span>
               </div>
-              <p className="mt-2 text-sm text-gray-700">{review.comment}</p>
-              <p className="mt-1 text-xs text-gray-400">
+              <p className="mt-2 text-sm text-[#4A3B32]">{review.comment}</p>
+              <p className="mt-1 text-xs text-[#7A6A5E]">
                 {new Date(review.createdAt).toLocaleDateString()}
               </p>
             </div>

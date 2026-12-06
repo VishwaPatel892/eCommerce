@@ -10,8 +10,12 @@ function formatProduct(doc: {
   name: string;
   description: string;
   price: number;
+  originalPrice?: number;
   category: string;
+  metal?: string;
+  stone?: string;
   image: string;
+  images?: string[];
   stock: number;
   rating?: number;
   numReviews?: number;
@@ -21,10 +25,14 @@ function formatProduct(doc: {
     name: doc.name,
     description: doc.description,
     price: doc.price,
+    originalPrice: doc.originalPrice,
     category: doc.category,
+    metal: doc.metal || "Gold",
+    stone: doc.stone || "Diamond",
     image: doc.image,
+    images: doc.images && doc.images.length > 0 ? doc.images : [doc.image],
     stock: doc.stock,
-    rating: doc.rating ?? 0,
+    rating: doc.rating ?? 4.8,
     numReviews: doc.numReviews ?? 0,
   };
 }

@@ -1,7 +1,7 @@
 "use client";
 
-// Navbar is a Client Component because it uses React state (useState)
-// for the mobile menu toggle, usePathname() for active links, and useSession() for auth state.
+// Navbar is a Client Component because it uses useState for the mobile menu,
+// usePathname() for active link highlighting, useSession() for auth, and Zustand for badges.
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -11,9 +11,9 @@ import { useWishlistStore } from "@/store/useWishlistStore";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Products", href: "/products" },
-  { name: "Wishlist", href: "/wishlist" },
-  { name: "Cart", href: "/cart" },
+  { name: "Shop", href: "/products" },
+  { name: "Collections", href: "/products?category=Rings" },
+  { name: "About", href: "/#about" },
 ];
 
 export default function Navbar() {
@@ -24,7 +24,6 @@ export default function Navbar() {
   const cartItems = useCartStore((state) => state.items);
   const wishlistItems = useWishlistStore((state) => state.items);
 
-  // Calculate total quantity in cart
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const wishlistCount = wishlistItems.length;
 
@@ -42,99 +41,154 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-xs backdrop-blur-sm">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-[#E8DDD0] bg-[#FAF5EF]/95 backdrop-blur-sm">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={closeMenu}
-          className="text-xl font-bold tracking-tight text-blue-600"
+          className="font-serif-luxury text-2xl font-semibold tracking-[0.22em] text-[#2C221E]"
         >
-          ShopEase
+          AURELLE
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden items-center gap-6 md:flex">
+        {/* Center Desktop Links */}
+        <div className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
-            const badgeCount =
-              link.href === "/cart"
-                ? cartCount
-                : link.href === "/wishlist"
-                  ? wishlistCount
-                  : 0;
 
             return (
               <Link
-                key={link.href}
+                key={link.name}
                 href={link.href}
                 className={
                   isActive
-                    ? "text-sm font-semibold text-blue-600"
-                    : "text-sm font-medium text-gray-700 hover:text-blue-600"
+                    ? "text-sm font-semibold text-[#6E4E37]"
+                    : "text-sm font-medium text-[#5A4B42] transition-colors hover:text-[#6E4E37]"
                 }
               >
                 {link.name}
-                {badgeCount > 0 && (
-                  <span
-                    suppressHydrationWarning
-                    className="ml-1.5 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700"
-                  >
-                    {badgeCount}
-                  </span>
-                )}
               </Link>
             );
           })}
 
-          {session?.user ? (
-            <div className="flex items-center gap-4">
-              {session.user.role === "ADMIN" && (
-                <Link
-                  href="/admin"
-                  className="text-sm font-medium text-purple-600 hover:underline"
-                >
-                  Admin
-                </Link>
-              )}
+          {session?.user && (
+            <Link
+              href="/orders"
+              className={
+                pathname === "/orders"
+                  ? "text-sm font-semibold text-[#6E4E37]"
+                  : "text-sm font-medium text-[#5A4B42] transition-colors hover:text-[#6E4E37]"
+              }
+            >
+              Orders
+            </Link>
+          )}
 
-              <Link
-                href="/orders"
-                className="text-sm font-medium text-gray-700 hover:text-blue-600"
+          {session?.user?.role === "ADMIN" && (
+            <Link
+              href="/admin"
+              className={
+                pathname === "/admin"
+                  ? "text-sm font-semibold text-[#6E4E37]"
+                  : "text-sm font-medium text-[#8B5E3C] transition-colors hover:underline"
+              }
+            >
+              Admin
+            </Link>
+          )}
+        </div>
+
+        {/* Right Icon Bar */}
+        <div className="hidden items-center gap-4 md:flex">
+          <Link
+            href="/products"
+            aria-label="Search jewels"
+            className="rounded-full p-2 text-[#4A3B32] transition-colors hover:bg-[#EFE6DA]"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+            </svg>
+          </Link>
+
+          <Link
+            href="/wishlist"
+            aria-label="Wishlist"
+            className="relative rounded-full p-2 text-[#4A3B32] transition-colors hover:bg-[#EFE6DA]"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 20.5s-7-4.5-9-8.5C1.5 9 3.5 5.5 7 5.5c2 0 3.5 1 5 2.8 1.5-1.8 3-2.8 5-2.8 3.5 0 5.5 3.5 4 6.5-2 4-9 8.5-9 8.5z"
+              />
+            </svg>
+            {wishlistCount > 0 && (
+              <span
+                suppressHydrationWarning
+                className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6E4E37] px-1 text-[10px] font-semibold text-white"
               >
-                Orders
-              </Link>
+                {wishlistCount}
+              </span>
+            )}
+          </Link>
 
+          <Link
+            href="/cart"
+            aria-label="Shopping bag"
+            className="relative rounded-full p-2 text-[#4A3B32] transition-colors hover:bg-[#EFE6DA]"
+          >
+            <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 7h12l1 13H5L6 7z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 7a3 3 0 016 0"
+              />
+            </svg>
+            {cartCount > 0 && (
+              <span
+                suppressHydrationWarning
+                className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6E4E37] px-1 text-[10px] font-semibold text-white"
+              >
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
+          {session?.user ? (
+            <div className="flex items-center gap-2 border-l border-[#E8DDD0] pl-3">
               <Link
                 href="/profile"
-                className="text-sm font-medium text-gray-700 hover:text-blue-600"
+                className="text-sm font-medium text-[#2C221E] hover:text-[#6E4E37]"
               >
-                Hi, {session.user.name}
+                {session.user.name}
               </Link>
-
               <button
                 type="button"
                 onClick={handleLogout}
-                className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                className="rounded-full border border-[#D8CBB8] px-3 py-1 text-xs font-medium text-[#4A3B32] hover:bg-[#EFE6DA]"
               >
                 Logout
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
-              <Link
-                href="/login"
-                className="text-sm font-medium text-gray-700 hover:text-blue-600"
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-              >
-                Register
-              </Link>
-            </div>
+            <Link
+              href="/login"
+              aria-label="Login"
+              className="flex items-center gap-1.5 rounded-full border border-[#D8CBB8] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2C221E] transition-colors hover:bg-[#EFE6DA]"
+            >
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20a7 7 0 0114 0" strokeLinecap="round" />
+              </svg>
+              Login
+            </Link>
           )}
         </div>
 
@@ -143,7 +197,7 @@ export default function Navbar() {
           type="button"
           onClick={toggleMenu}
           aria-label="Toggle navigation menu"
-          className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 md:hidden"
+          className="rounded-lg border border-[#D8CBB8] bg-white px-3 py-1.5 text-sm font-medium text-[#2C221E] md:hidden"
         >
           {isMenuOpen ? "Close" : "Menu"}
         </button>
@@ -151,76 +205,79 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu */}
       {isMenuOpen && (
-        <div className="border-t border-gray-200 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-[#E8DDD0] bg-[#FAF5EF] px-4 py-4 md:hidden">
           <div className="flex flex-col gap-3">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMenu}
-                  className={
-                    isActive
-                      ? "text-sm font-semibold text-blue-600"
-                      : "text-sm font-medium text-gray-700 hover:text-blue-600"
-                  }
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={closeMenu}
+                className="text-sm font-medium text-[#4A3B32]"
+              >
+                {link.name}
+              </Link>
+            ))}
+            <Link
+              href="/wishlist"
+              onClick={closeMenu}
+              className="text-sm font-medium text-[#4A3B32]"
+            >
+              Wishlist ({wishlistCount})
+            </Link>
+            <Link
+              href="/cart"
+              onClick={closeMenu}
+              className="text-sm font-medium text-[#4A3B32]"
+            >
+              Cart ({cartCount})
+            </Link>
 
             {session?.user ? (
               <>
+                <Link
+                  href="/orders"
+                  onClick={closeMenu}
+                  className="text-sm font-medium text-[#4A3B32]"
+                >
+                  My Orders
+                </Link>
+                <Link
+                  href="/profile"
+                  onClick={closeMenu}
+                  className="text-sm font-medium text-[#4A3B32]"
+                >
+                  Profile ({session.user.name})
+                </Link>
                 {session.user.role === "ADMIN" && (
                   <Link
                     href="/admin"
                     onClick={closeMenu}
-                    className="text-sm font-medium text-purple-600"
+                    className="text-sm font-semibold text-[#6E4E37]"
                   >
                     Admin Dashboard
                   </Link>
                 )}
-
-                <Link
-                  href="/orders"
-                  onClick={closeMenu}
-                  className="text-sm font-medium text-gray-700"
-                >
-                  My Orders
-                </Link>
-
-                <Link
-                  href="/profile"
-                  onClick={closeMenu}
-                  className="text-sm font-medium text-gray-700"
-                >
-                  Profile ({session.user.name})
-                </Link>
-
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="mt-1 rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  className="mt-1 rounded-full border border-[#D8CBB8] bg-white px-4 py-2 text-sm font-medium text-[#2C221E]"
                 >
                   Logout
                 </button>
               </>
             ) : (
-              <div className="mt-1 flex flex-col gap-2">
+              <div className="mt-2 flex gap-2">
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="rounded-lg border border-gray-300 px-4 py-2 text-center text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  className="flex-1 rounded-full border border-[#D8CBB8] bg-white px-4 py-2 text-center text-sm font-medium text-[#2C221E]"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
                   onClick={closeMenu}
-                  className="rounded-lg bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700"
+                  className="flex-1 rounded-full bg-[#6E4E37] px-4 py-2 text-center text-sm font-medium text-white"
                 >
                   Register
                 </Link>

@@ -4,24 +4,33 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { CartItem, Product } from "@/types";
 
+interface AddItemOptions {
+  quantity?: number;
+  metal?: string;
+  size?: string;
+}
+
 interface CartStore {
   items: CartItem[];
-  addItem: (product: Product) => void;
+  addItem: (product: Product, options?: AddItemOptions) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
 }
 
-// Zustand store for Shopping Cart.
-// persist() automatically saves and loads the cart from browser localStorage.
+// Zustand store for Shopping Cart persisted in localStorage.
 export const useCartStore = create<CartStore>()(
   persist(
     (set, get) => ({
       items: [],
 
       // Add a product to the cart, or increase its quantity if already added
-      addItem: (product) => {
+      addItem: (product, options) => {
         const currentItems = get().items;
+        const addQty = options?.quantity ?? 1;
+        const chosenMetal = options?.metal ?? product.metal ?? "Gold";
+        const chosenSize = options?.size ?? "M";
+
         const existingItem = currentItems.find(
           (item) => item.productId === product._id
         );
@@ -29,7 +38,12 @@ export const useCartStore = create<CartStore>()(
         if (existingItem) {
           const updatedItems = currentItems.map((item) => {
             if (item.productId === product._id) {
-              return { ...item, quantity: item.quantity + 1 };
+              return {
+                ...item,
+                quantity: item.quantity + addQty,
+                metal: chosenMetal,
+                size: chosenSize,
+              };
             }
             return item;
           });
@@ -40,38 +54,33 @@ export const useCartStore = create<CartStore>()(
             name: product.name,
             price: product.price,
             image: product.image,
-            quantity: 1,
+            quantity: addQty,
+            metal: chosenMetal,
+            size: chosenSize,
           };
           set({ items: [...currentItems, newItem] });
         }
       },
 
-      // Remove a product completely from the cart
       removeItem: (productId) => {
-        const updatedItems = get().items.filter(
-          (item) => item.productId !== productId
-        );
-        set({ items: updatedItems });
+        set({
+          items: get().items.filter((item) => item.productId !== productId),
+        });
       },
 
-      // Update the quantity of a product (removes it if quantity becomes 0 or less)
       updateQuantity: (productId, quantity) => {
         if (quantity <= 0) {
           get().removeItem(productId);
           return;
         }
 
-        const updatedItems = get().items.map((item) => {
-          if (item.productId === productId) {
-            return { ...item, quantity };
-          }
-          return item;
+        set({
+          items: get().items.map((item) =>
+            item.productId === productId ? { ...item, quantity } : item
+          ),
         });
-
-        set({ items: updatedItems });
       },
 
-      // Empty the entire cart (used after checkout or when clicking Clear Cart)
       clearCart: () => {
         set({ items: [] });
       },

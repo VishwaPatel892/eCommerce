@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-// Simple Zod validation schema for the registration form
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
@@ -63,21 +62,23 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs sm:p-8">
-        <h1 className="text-2xl font-bold text-gray-900">Create Account</h1>
-        <p className="mt-1 text-sm text-gray-600">
-          Register for a free ShopEase account.
+    <section className="mx-auto max-w-md px-4 py-14 sm:px-6">
+      <div className="rounded-3xl border border-[#E8DDD0] bg-[#FDFBF7] p-6 shadow-xs sm:p-8">
+        <h1 className="font-serif-luxury text-3xl font-semibold text-[#2C221E]">
+          Create Account
+        </h1>
+        <p className="mt-1 text-sm text-[#6B5B50]">
+          Join AURELLE for curated fine jewellery.
         </p>
 
         {serverError && (
-          <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <div className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">
             {serverError}
           </div>
         )}
 
         {successMessage && (
-          <div className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-700">
+          <div className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-700">
             {successMessage}
           </div>
         )}
@@ -86,7 +87,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-xs font-semibold text-[#4A3B32]"
             >
               Full Name
             </label>
@@ -95,7 +96,7 @@ export default function RegisterPage() {
               type="text"
               {...register("name")}
               placeholder="Vishwa Patel"
-              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm text-[#2C221E] focus:border-[#6E4E37] focus:outline-none"
             />
             {errors.name && (
               <p className="mt-1 text-xs text-red-600">{errors.name.message}</p>
@@ -105,7 +106,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-xs font-semibold text-[#4A3B32]"
             >
               Email
             </label>
@@ -114,7 +115,7 @@ export default function RegisterPage() {
               type="email"
               {...register("email")}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm text-[#2C221E] focus:border-[#6E4E37] focus:outline-none"
             />
             {errors.email && (
               <p className="mt-1 text-xs text-red-600">
@@ -126,7 +127,7 @@ export default function RegisterPage() {
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-xs font-semibold text-[#4A3B32]"
             >
               Password
             </label>
@@ -135,7 +136,7 @@ export default function RegisterPage() {
               type="password"
               {...register("password")}
               placeholder="At least 6 characters"
-              className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#D8CBB8] bg-white px-3.5 py-2.5 text-sm text-[#2C221E] focus:border-[#6E4E37] focus:outline-none"
             />
             {errors.password && (
               <p className="mt-1 text-xs text-red-600">
@@ -147,15 +148,18 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:bg-blue-300"
+            className="w-full rounded-xl bg-[#6E4E37] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#593D2A] disabled:bg-[#C6B4A4]"
           >
             {isLoading ? "Creating account..." : "Register"}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-[#6B5B50]">
           Already have an account?{" "}
-          <Link href="/login" className="font-medium text-blue-600 hover:underline">
+          <Link
+            href="/login"
+            className="font-semibold text-[#6E4E37] hover:underline"
+          >
             Login here
           </Link>
         </p>

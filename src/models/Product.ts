@@ -1,7 +1,7 @@
 import mongoose, { Schema } from "mongoose";
 
 // A Mongoose Schema defines the structure (fields and types)
-// of each document stored in the "products" collection in MongoDB.
+// of each jewellery document stored in the "products" collection in MongoDB.
 const productSchema = new Schema(
   {
     name: {
@@ -18,24 +18,42 @@ const productSchema = new Schema(
       required: [true, "Product price is required"],
       min: 0,
     },
+    originalPrice: {
+      type: Number,
+      min: 0,
+    },
     category: {
       type: String,
       required: [true, "Product category is required"],
       trim: true,
     },
+    metal: {
+      type: String,
+      default: "Gold",
+      trim: true,
+    },
+    stone: {
+      type: String,
+      default: "Diamond",
+      trim: true,
+    },
     image: {
       type: String,
-      default: "/images/electronics.svg",
+      default: "/images/jewellery/diamond-solitaire.jpg",
+    },
+    images: {
+      type: [String],
+      default: [],
     },
     stock: {
       type: Number,
       required: true,
-      default: 0,
+      default: 10,
       min: 0,
     },
     rating: {
       type: Number,
-      default: 0,
+      default: 4.8,
       min: 0,
       max: 5,
     },
@@ -46,12 +64,10 @@ const productSchema = new Schema(
     },
   },
   {
-    // Automatically adds createdAt and updatedAt fields
     timestamps: true,
   }
 );
 
-// Check if the model already exists to prevent Next.js hot-reload errors
 const ProductModel =
   mongoose.models.Product || mongoose.model("Product", productSchema);
 

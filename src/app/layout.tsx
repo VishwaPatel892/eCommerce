@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AuthProvider from "@/components/AuthProvider";
@@ -16,13 +16,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "ShopEase - E-Commerce Store",
-  description: "A beginner-friendly full-stack e-commerce store built with Next.js",
+  title: "AURELLE — Fine Jewellery Store",
+  description: "Timeless. Elegant. Yours. Discover extraordinary fine jewellery.",
 };
 
-// RootLayout wraps every page in the application.
-// Putting Navbar and Footer here ensures they appear on all routes.
+// RootLayout wraps every page in the application with the AURELLE Navbar and Footer.
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,12 +36,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-gray-50 text-gray-900">
+      <body className="flex min-h-full flex-col bg-[#FAF5EF] text-[#2C221E]">
         <AuthProvider>
           <Suspense
-            fallback={<div className="h-14 border-b border-gray-200 bg-white" />}
+            fallback={
+              <div className="h-16 border-b border-[#E8DDD0] bg-[#FAF5EF]" />
+            }
           >
             <Navbar />
           </Suspense>
