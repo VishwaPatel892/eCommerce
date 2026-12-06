@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import ProductCard from "@/components/ProductCard";
 import { getAllProducts } from "@/lib/products";
 
@@ -12,6 +13,7 @@ const categories = [
 
 // Async Server Component that loads featured products from MongoDB (or fallback)
 async function FeaturedProducts() {
+  await connection();
   const products = await getAllProducts();
   const featuredProducts = products.slice(0, 4);
 
@@ -30,20 +32,29 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       {/* Hero Section */}
-      <section className="rounded-2xl bg-blue-600 px-6 py-12 text-center text-white sm:px-12">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+      <section className="rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-14 text-center text-white shadow-sm sm:px-12">
+        <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wide uppercase">
+          New Collection 2026
+        </span>
+        <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
           Everything You Need, All in One Place
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-base text-blue-100">
+        <p className="mx-auto mt-4 max-w-xl text-base text-blue-100">
           Explore quality electronics, clothing, accessories, and home essentials
           at student-friendly prices.
         </p>
-        <div className="mt-6 flex justify-center gap-4">
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link
             href="/products"
-            className="rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-blue-600 hover:bg-blue-50"
+            className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-blue-600 shadow-xs transition-colors hover:bg-blue-50"
           >
             Shop All Products
+          </Link>
+          <Link
+            href="/cart"
+            className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+          >
+            View Cart
           </Link>
         </div>
       </section>
@@ -56,7 +67,7 @@ export default function HomePage() {
             <Link
               key={category.name}
               href={`/products?category=${category.name}`}
-              className="rounded-xl border border-gray-200 bg-white p-5 shadow-xs transition-shadow hover:border-blue-300 hover:shadow-sm"
+              className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
             >
               <h3 className="text-lg font-semibold text-gray-900">
                 {category.name}
@@ -64,6 +75,9 @@ export default function HomePage() {
               <p className="mt-1 text-sm text-gray-600">
                 {category.description}
               </p>
+              <span className="mt-3 inline-block text-xs font-semibold text-blue-600">
+                Browse &rarr;
+              </span>
             </Link>
           ))}
         </div>

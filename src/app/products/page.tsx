@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import ProductList from "@/components/ProductList";
 import { getAllProducts } from "@/lib/products";
 
@@ -8,6 +9,7 @@ interface ProductsPageProps {
 
 // Helper Server Component to read URL searchParams and fetch products inside Suspense
 async function ProductsContent({ searchParams }: ProductsPageProps) {
+  await connection();
   const params = await searchParams;
   const initialCategory = params.category || "All";
   const products = await getAllProducts();

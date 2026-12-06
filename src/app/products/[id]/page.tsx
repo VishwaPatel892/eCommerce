@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import ProductActions from "@/components/ProductActions";
 import ProductReviews from "@/components/ProductReviews";
 import { getProductById } from "@/lib/products";
@@ -12,6 +13,7 @@ interface ProductDetailsPageProps {
 
 // Helper Server Component that reads params inside a Suspense boundary
 async function ProductDetailsContent({ params }: ProductDetailsPageProps) {
+  await connection();
   const { id } = await params;
 
   // Find the matching product by its _id from MongoDB (or fallback)
