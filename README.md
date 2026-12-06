@@ -1,12 +1,7 @@
-::: {align="center"}
-# A U R E L L E
 
-### THE ART OF TIMELESS ELEGANCE
-
-*Jewellery that tells your story.*
-
-✦ **LUXURY · ELEGANCE · CRAFTSMANSHIP** ✦
-
+<div align="center">
+  <img src="docs/aurelle-animated-wordmark.svg" width="100%" />
+</div>
 ------------------------------------------------------------------------
 
 **AURELLE** is a luxury jewellery e-commerce experience shaped around
