@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
 
 // Read the MongoDB connection string from .env.local
@@ -27,6 +28,11 @@ export async function connectToDatabase() {
     throw new Error(
       "MONGODB_URI is not defined. Please add it to your .env.local file."
     );
+  }
+
+  // On some Windows networks, local DNS blocks SRV lookups for mongodb+srv://.
+  if (MONGODB_URI.startsWith("mongodb+srv://")) {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
   }
 
   // Return existing connection if already connected

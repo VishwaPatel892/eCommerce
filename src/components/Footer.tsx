@@ -54,6 +54,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/gifting" className="hover:text-[#B89565]">
+                  Gifting
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-[#B89565]">
                   About Us
                 </Link>

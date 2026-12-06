@@ -42,45 +42,41 @@ export default function HomePage() {
       <ScreenRevealIntro />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {/* Hero Banner: Left text + Right Bridal Portrait */}
-        <section className="relative overflow-hidden rounded-2xl border border-[#E7DDD2] bg-[#E9D8C5]">
-          <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Left Side Text */}
-            <div className="relative z-10 flex flex-col justify-center bg-[#E9D8C5]/90 px-8 py-12 sm:px-12 md:col-span-5 md:bg-[#E9D8C5]">
-              <span className="font-serif-luxury text-sm font-semibold tracking-[0.25em] text-[#B89565] uppercase">
-                AURELLE
-              </span>
-              <h1 className="font-serif-luxury mt-3 text-4xl leading-tight font-semibold text-[#30251F] sm:text-5xl">
-                An Edit of Extraordinary Jewels
-              </h1>
-              <p className="mt-3 text-base text-[#5C493E]">
-                Timeless. Elegant. Yours.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#30251F] px-6 py-3 text-xs font-semibold tracking-wider text-[#F8F3ED] uppercase transition-colors hover:bg-[#B89565]"
-                >
-                  Explore Collection &rarr;
-                </Link>
-                <Link
-                  href="/collections"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#30251F] px-5 py-3 text-xs font-semibold tracking-wider text-[#30251F] uppercase transition-colors hover:bg-[#FFFCF8]"
-                >
-                  View Edits
-                </Link>
-              </div>
-            </div>
+        {/* Hero Banner: Full-bleed Bridal Photo with Left Overlaid Text */}
+        <section className="relative min-h-[420px] overflow-hidden rounded-2xl border border-[#E7DDD2] bg-[#E9D8C5] sm:min-h-[500px]">
+          <Image
+            src="/images/jewellery/hero-bridal.jpg"
+            alt="AURELLE Bridal Jewellery"
+            fill
+            priority
+            sizes="(max-width: 1200px) 100vw, 1152px"
+            className="object-cover object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F8F3ED]/92 via-[#F8F3ED]/60 to-transparent md:via-[#F8F3ED]/40" />
 
-            {/* Right Side Bridal Photograph */}
-            <div className="relative min-h-[340px] md:col-span-7 md:min-h-[460px]">
-              <Image
-                src="/images/jewellery/hero-bridal.jpg"
-                alt="AURELLE Bridal Jewellery"
-                fill
-                priority
-                className="object-cover object-right"
-              />
+          <div className="relative z-10 flex min-h-[420px] max-w-lg flex-col justify-center px-8 py-12 sm:min-h-[500px] sm:px-14">
+            <span className="font-serif-luxury text-sm font-semibold tracking-[0.25em] text-[#B89565] uppercase">
+              AURELLE
+            </span>
+            <h1 className="font-serif-luxury mt-3 text-4xl leading-tight font-semibold text-[#30251F] sm:text-5xl">
+              An Edit of Extraordinary Jewels
+            </h1>
+            <p className="mt-3 text-base text-[#5C493E]">
+              Timeless. Elegant. Yours.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#30251F] px-6 py-3 text-xs font-semibold tracking-wider text-[#F8F3ED] uppercase transition-colors hover:bg-[#B89565]"
+              >
+                Explore Collection &rarr;
+              </Link>
+              <Link
+                href="/collections"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#30251F] bg-[#F8F3ED]/80 px-5 py-3 text-xs font-semibold tracking-wider text-[#30251F] uppercase transition-colors hover:bg-[#FFFCF8]"
+              >
+                View Edits
+              </Link>
             </div>
           </div>
         </section>
@@ -110,6 +106,7 @@ export default function HomePage() {
                   src={item.image}
                   alt={item.name}
                   fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#30251F]/80 via-[#30251F]/25 to-transparent p-4">
@@ -129,6 +126,7 @@ export default function HomePage() {
               src="/images/jewellery/solitaire-ring.jpg"
               alt="Crafted with Love"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
@@ -200,6 +198,7 @@ export default function HomePage() {
                   src={src}
                   alt={`AURELLE gallery ${index + 1}`}
                   fill
+                  sizes="(max-width: 640px) 50vw, 20vw"
                   className="object-cover"
                 />
               </div>

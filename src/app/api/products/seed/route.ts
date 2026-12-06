@@ -4,7 +4,7 @@ import ProductModel from "@/models/Product";
 import { sampleProducts } from "@/lib/sampleProducts";
 
 // POST /api/products/seed
-// Inserts sample products into MongoDB if the collection is currently empty.
+// Inserts all AURELLE jewellery sample products into MongoDB if the collection is empty.
 export async function POST() {
   try {
     await connectToDatabase();
@@ -17,22 +17,27 @@ export async function POST() {
       );
     }
 
-    // Remove the temporary string _id so MongoDB generates real ObjectIds
     const productsToInsert = sampleProducts.map((item) => ({
       name: item.name,
       description: item.description,
       price: item.price,
+      originalPrice: item.originalPrice,
       category: item.category,
+      metal: item.metal || "Gold",
+      stone: item.stone || "Diamond",
+      collection: item.collection || "classics",
+      badge: item.badge,
       image: item.image,
+      images: item.images || [item.image],
       stock: item.stock,
-      rating: item.rating ?? 0,
+      rating: item.rating ?? 4.8,
       numReviews: item.numReviews ?? 0,
     }));
 
     const inserted = await ProductModel.insertMany(productsToInsert);
 
     return NextResponse.json(
-      { message: "Sample products seeded successfully", count: inserted.length },
+      { message: "Sample jewellery seeded successfully", count: inserted.length },
       { status: 201 }
     );
   } catch (error) {

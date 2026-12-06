@@ -96,17 +96,27 @@ async function TrendingJewels() {
 export default function CollectionsPage() {
   return (
     <div className="bg-[#F8F3ED] text-[#30251F]">
-      {/* 1. Editorial Hero Banner */}
+      {/* 1. Editorial Panoramic Hero Banner */}
       <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#E7DDD2] bg-[#E9D8C5] md:grid-cols-12">
-          <div className="flex flex-col justify-center px-8 py-14 sm:px-14 md:col-span-6">
+        <div className="relative min-h-[380px] overflow-hidden rounded-2xl border border-[#E7DDD2] bg-[#F8F3ED] sm:min-h-[440px]">
+          <Image
+            src="/images/jewellery/collections-hero.jpg"
+            alt="Curated For You — AURELLE Fine Jewellery"
+            fill
+            priority
+            sizes="(max-width: 1200px) 100vw, 1152px"
+            className="object-cover object-right"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F8F3ED] via-[#F8F3ED]/80 to-transparent md:via-[#F8F3ED]/60" />
+
+          <div className="relative z-10 flex min-h-[380px] max-w-lg flex-col justify-center px-8 py-12 sm:min-h-[440px] sm:px-14">
             <span className="text-xs font-semibold tracking-[0.25em] text-[#B89565] uppercase">
               AURELLE Editorial
             </span>
             <h1 className="font-serif-luxury mt-3 text-4xl leading-tight font-semibold text-[#30251F] sm:text-6xl">
               Curated For You
             </h1>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-[#5C493E]">
+            <p className="mt-4 text-sm leading-relaxed text-[#5C493E] sm:text-base">
               Discover jewellery collections designed for every moment—from
               quiet everyday radiance to once-in-a-lifetime celebrations.
             </p>
@@ -118,16 +128,6 @@ export default function CollectionsPage() {
                 Explore Collections
               </a>
             </div>
-          </div>
-
-          <div className="relative min-h-[340px] md:col-span-6 md:min-h-[480px]">
-            <Image
-              src="/images/jewellery/collections-hero.jpg"
-              alt="Curated For You — AURELLE Fine Jewellery"
-              fill
-              priority
-              className="object-cover object-center"
-            />
           </div>
         </div>
       </section>
@@ -163,6 +163,7 @@ export default function CollectionsPage() {
                   src={cat.image}
                   alt={cat.name}
                   fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -213,6 +214,7 @@ export default function CollectionsPage() {
                   src={col.image}
                   alt={col.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 58vw"
                   className="object-cover"
                 />
               </div>

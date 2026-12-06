@@ -77,38 +77,48 @@ const brandValues = [
 export default function AboutPage() {
   return (
     <div className="bg-[#F8F3ED] text-[#30251F]">
-      {/* 1. Hero Section – Our Story */}
-      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#E7DDD2] bg-[#E9D8C5] md:grid-cols-12">
-          <div className="flex flex-col justify-center px-8 py-14 sm:px-14 md:col-span-6">
-            <span className="text-xs font-semibold tracking-[0.25em] text-[#B89565] uppercase">
-              OUR STORY
-            </span>
-            <h1 className="font-serif-luxury mt-3 text-4xl leading-tight font-semibold text-[#30251F] sm:text-5xl">
-              More Than Jewellery. A Story of Elegance.
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#5C493E] sm:text-base">
-              Discover a world where timeless design meets meaningful moments.
-              Every piece reflects beauty, emotion and the art of fine
-              jewellery.
-            </p>
-            <div className="mt-8">
-              <a
-                href="#brand-intro"
-                className="inline-block rounded-lg bg-[#30251F] px-7 py-3.5 text-xs font-semibold tracking-wider text-[#F8F3ED] uppercase transition-colors hover:bg-[#B89565]"
-              >
-                Discover Our Story
-              </a>
-            </div>
+      {/* 1. Hero Section – Centered Editorial Story Header */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+        <div className="text-center">
+          <span className="text-xs font-semibold tracking-[0.28em] text-[#B89565] uppercase">
+            OUR STORY
+          </span>
+          <h1 className="font-serif-luxury mx-auto mt-3 max-w-3xl text-4xl leading-tight font-semibold text-[#30251F] sm:text-6xl">
+            More Than Jewellery. A Story of Elegance.
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#5C493E] sm:text-base">
+            Discover a world where timeless design meets meaningful moments.
+            Every piece reflects beauty, emotion and the art of fine jewellery.
+          </p>
+          <div className="mt-7">
+            <a
+              href="#brand-intro"
+              className="inline-block rounded-lg bg-[#30251F] px-7 py-3 text-xs font-semibold tracking-wider text-[#F8F3ED] uppercase transition-colors hover:bg-[#B89565]"
+            >
+              Discover Our Story
+            </a>
           </div>
+        </div>
 
-          <div className="relative min-h-[340px] md:col-span-6 md:min-h-[480px]">
+        {/* Asymmetrical Two-Photo Editorial Showcase */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#E7DDD2] md:col-span-7">
             <Image
-              src="/images/jewellery/hero-model.jpg"
-              alt="AURELLE Editorial Portrait"
+              src="/images/jewellery/about-model-5.jpg"
+              alt="AURELLE Fine Jewellery Story"
               fill
               priority
-              className="object-cover object-center"
+              sizes="(max-width: 768px) 100vw, 58vw"
+              className="object-cover object-top"
+            />
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#E7DDD2] md:col-span-5 md:aspect-auto">
+            <Image
+              src="/images/jewellery/about-model-1.jpg"
+              alt="AURELLE Bridal Heritage Portrait"
+              fill
+              sizes="(max-width: 768px) 100vw, 42vw"
+              className="object-cover object-top"
             />
           </div>
         </div>
@@ -122,10 +132,11 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-[#E7DDD2] bg-[#FFFCF8] p-6 shadow-xs md:grid-cols-12 md:p-10">
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#E7DDD2] md:col-span-6">
             <Image
-              src="/images/jewellery/solitaire-ring.jpg"
+              src="/images/jewellery/about-model-4.jpg"
               alt="The Art of Timeless Beauty"
               fill
-              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-top"
             />
           </div>
 
@@ -174,6 +185,7 @@ export default function AboutPage() {
                   src={pillar.image}
                   alt={pillar.title}
                   fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
@@ -218,6 +230,7 @@ export default function AboutPage() {
                     src={step.image}
                     alt={step.title}
                     fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -269,10 +282,11 @@ export default function AboutPage() {
         <div className="relative overflow-hidden rounded-2xl border border-[#E7DDD2]">
           <div className="relative min-h-[340px] w-full sm:min-h-[400px]">
             <Image
-              src="/images/jewellery/hero-bridal.jpg"
+              src="/images/jewellery/about-model-2.jpg"
               alt="Jewellery is not just worn. It is remembered."
               fill
-              className="object-cover object-right"
+              sizes="(max-width: 1200px) 100vw, 1152px"
+              className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#30251F]/85 via-[#30251F]/55 to-transparent" />
             <div className="relative z-10 flex h-full min-h-[340px] max-w-xl flex-col justify-center p-8 text-[#F8F3ED] sm:min-h-[400px] sm:p-14">
