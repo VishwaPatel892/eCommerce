@@ -5,6 +5,7 @@
 <br/>
 
 ### THE ART OF TIMELESS ELEGANCE
+
 <br/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=19&duration=3500&pause=1200&color=B89562&center=true&vCenter=true&width=700&height=45&lines=WHERE+BEAUTY+MEETS+INDIVIDUALITY;DISCOVER+YOUR+KIND+OF+ELEGANCE;TIMELESS+DESIGNS%2C+MODERN+EXPERIENCE" alt="Aurelle animated tagline"/>
@@ -25,47 +26,51 @@ Inspired by timeless beauty, sophisticated aesthetics, and modern shopping exper
 
 From an elegant storefront to curated collections and a seamless shopping interface, every detail is designed to reflect the beauty of luxury.
 
-> *Where elegance becomes an experience.*
-
----
-
-## ✦ THE AURELLE EXPERIENCE ✦
-
 <div align="center">
 
-
-<img src="docs/aurelle-experience-theme.gif" width="100%" alt="The Aurelle Experience"/>
-
-
-
----
-
-
-
-
-## ✦ TECHNOLOGY STACK ✦
-
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=22&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=48&lines=THE+TECHNOLOGY+BEHIND+AURELLE;BUILT+WITH+MODERN+TECHNOLOGY;CRAFTED+FOR+PERFORMANCE" alt="Animated technology heading"/>
-
-<br/>
-
-<img src="https://skillicons.dev/icons?i=nextjs,react,typescript,tailwind,mongodb,nodejs&theme=light" />
+*Where elegance becomes an experience.*
 
 </div>
 
+---
 
+<div align="center">
 
+## ✦ THE AURELLE EXPERIENCE ✦
+
+<br/>
+
+<img src="docs/aurelle-experience-theme.gif" width="100%" alt="The Aurelle Experience"/>
+
+</div>
 
 ---
 
-##  PROJECT ARCHITECTURE 
 <div align="center">
+
+## ✦ TECHNOLOGY STACK ✦
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=22&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=48&lines=THE+TECHNOLOGY+BEHIND+AURELLE;BUILT+WITH+MODERN+TECHNOLOGY;CRAFTED+FOR+PERFORMANCE" alt="Animated technology heading"/>
+
+<br/><br/>
+
+<img src="https://skillicons.dev/icons?i=nextjs,react,typescript,tailwind,mongodb,nodejs&theme=light" alt="Technology stack"/>
+
+</div>
+
+---
+
+<div align="center">
+
+## ✦ PROJECT ARCHITECTURE ✦
+
+<br/>
 
 <img src="https://readme-typing-svg.demolab.com?font=Georgia&size=23&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=50&lines=EXPLORE+THE+ARCHITECTURE;EVERY+DETAIL+HAS+ITS+PLACE;THE+STRUCTURE+OF+AURELLE" alt="Animated architecture heading"/>
 
-<br/>
+<br/><br/>
 
 **THE PROJECT STRUCTURE**
 
@@ -97,13 +102,17 @@ AURELLE/
 └── README.md
 ```
 
-
-
 ---
 
-## GETTING STARTED 
+<div align="center">
 
-Follow these steps to run Aurelle locally.
+## ✦ GETTING STARTED ✦
+
+<br/>
+
+*Follow these steps to run Aurelle locally.*
+
+</div>
 
 ### 01 — Clone the repository
 
@@ -129,13 +138,13 @@ Create a `.env.local` file in the project root.
 
 Use the environment variable names and values required by your project's `.env.example`.
 
-For example, a local MongoDB connection may look like:
+For example:
 
 ```env
 MONGODB_URI=mongodb://localhost:27017/ecommerce_next
 ```
 
-Keep authentication secrets and database credentials private. Never commit `.env.local` to GitHub.
+<sub>Keep authentication secrets and database credentials private. Never commit `.env.local` to GitHub.</sub>
 
 ### 05 — Start the development server
 
@@ -143,10 +152,28 @@ Keep authentication secrets and database credentials private. Never commit `.env
 npm run dev
 ```
 
+<div align="center">
 
+<br/>
 
+Open your browser:
 
+**http://localhost:3000**
 
+<br/>
 
+---
+
+### A U R E L L E
+
+*Beauty is timeless. Elegance is personal.*
+
+✦
+
+**CRAFTED WITH PASSION · DESIGNED WITH PURPOSE**
+
+<br/>
+
+© 2026 AURELLE · ALL RIGHTS RESERVED
 
 </div>
