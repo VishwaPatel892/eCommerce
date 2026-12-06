@@ -1,176 +1,201 @@
+ <div align="center">
+
+<img src="docs/aurelle-animated-wordmark.svg" width="85%" alt="AURELLE"/>
+
+<br/>
+
+### THE ART OF TIMELESS ELEGANCE
+
+*Jewellery that tells your story.*
+
+**✦ LUXURY · ELEGANCE · CRAFTSMANSHIP ✦**
+
+<br/>
+
+[![Live Website](https://img.shields.io/badge/EXPLORE_AURELLE-30251F?style=for-the-badge&labelColor=F8F4EF)](https://e-commerce-self-two-83.vercel.app/)
+[![Next.js](https://img.shields.io/badge/NEXT.JS-16-30251F?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TYPESCRIPT-5-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=19&duration=3500&pause=1200&color=B89562&center=true&vCenter=true&width=700&height=45&lines=WHERE+BEAUTY+MEETS+INDIVIDUALITY;DISCOVER+YOUR+KIND+OF+ELEGANCE;TIMELESS+DESIGNS%2C+MODERN+EXPERIENCE" alt="Aurelle animated tagline"/>
+
+</div>
+
+---
 
 <div align="center">
-  <img src="docs/aurelle-animated-wordmark.svg" width="100%" />
+
+## ✦ ABOUT AURELLE ✦
+
 </div>
-------------------------------------------------------------------------
 
-**AURELLE** is a luxury jewellery e-commerce experience shaped around
-refined visuals, elegant presentation, and a seamless shopping journey.
-:::
+**AURELLE** is a luxury jewellery e-commerce platform designed to bring the elegance of a premium jewellery boutique into the digital world.
 
-## ✧ About AURELLE
+Inspired by timeless beauty, sophisticated aesthetics, and modern shopping experiences, Aurelle creates a space where jewellery meets individuality.
 
-Aurelle is a premium jewellery storefront concept designed to bring the
-feeling of a luxury boutique into a modern online experience. Its visual
-direction pairs warm champagne and ivory tones with subtle gold accents,
-editorial imagery, and clean layouts.
+From an elegant storefront to curated collections and a seamless shopping interface, every detail is designed to reflect the beauty of luxury.
 
-The opening experience is designed around a full-screen hero visual with
-a smooth, screen-like reveal that moves from the bottom to the top. The
-hero composition places the model on the right, leaving generous
-cream-and-gold negative space on the left for the brand presentation.
+> *Where elegance becomes an experience.*
 
-## ✧ Design Direction
+---
 
-  Element              Direction
-  -------------------- -----------------------------------------------------
-  Brand mood           Premium, timeless, refined
-  Primary palette      Champagne, ivory, warm beige
-  Accent palette       Soft gold
-  Visual style         Luxury editorial photography
-  Layout               Spacious, minimal, image-led
-  Opening experience   Full-screen hero with bottom-to-top reveal
-  Typography           Elegant display type paired with readable body text
+## ✦ THE AURELLE EXPERIENCE ✦
 
-## ✧ Project Goals
+<div align="center">
 
--   Create a polished luxury jewellery shopping experience.
--   Present jewellery through high-quality, editorial-style product
-    imagery.
--   Keep navigation and product discovery clear and intuitive.
--   Maintain a consistent visual language across the storefront.
--   Make the experience responsive across desktop, tablet, and mobile.
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=23&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=50&lines=DISCOVER+THE+WORLD+OF+AURELLE;EXPLORE+THE+ART+OF+ELEGANCE;EVERY+DETAIL+MATTERS" alt="Animated experience heading"/>
 
-## ✧ Technology
+<br/>
 
-The project is associated with a Next.js and MongoDB e-commerce setup.
+<img src="docs/aurelle-experience-theme.gif" width="100%" alt="The Aurelle Experience"/>
 
--   **Next.js** --- application framework
--   **React** --- component-based user interface
--   **MongoDB** --- database
--   **CSS** --- styling and responsive layouts
 
-> Confirm the exact versions and any additional libraries in
-> `package.json` before documenting them here.
 
-## ✧ Getting Started
+## ✦ EXPLORE THE FEATURES ✦
 
-### 1. Clone the repository
+- **Elegant Homepage** — A premium storefront with editorial-style visuals.
+- **Shop** — A dedicated space to explore jewellery products.
+- **Collections** — Curated collections presented through a refined interface.
+- **Gifting** — A dedicated gifting section.
+- **Search** — A search entry point for discovering products.
+- **Wishlist** — A dedicated favourite-items experience.
+- **Shopping Bag** — Easy access to the shopping bag.
+- **Orders** — A dedicated orders section.
+- **Account Navigation** — User account and login/logout interface.
+- **Responsive UI** — A modern interface designed for different screen sizes.
 
-``` bash
-git clone <your-repository-url>
-cd <your-project-folder>
-```
+---
 
-### 2. Install dependencies
 
-``` bash
-npm install
-```
+**Visual principles**
 
-### 3. Configure environment variables
+- Elegant serif-inspired typography.
+- Warm, neutral backgrounds.
+- Champagne-gold accents.
+- Premium jewellery imagery.
+- Spacious layouts and clean navigation.
+- Minimal and refined visual elements.
 
-Create a `.env.local` file in the project root:
+---
 
-``` env
-MONGODB_URI=mongodb://localhost:27017/ecommerce_next
-```
+## ✦ TECHNOLOGY STACK ✦
 
-For MongoDB Atlas, replace the local connection string with your own
-Atlas connection string. Keep credentials private and do not commit
-`.env.local` to Git.
+<div align="center">
 
-### 4. Run the development server
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=22&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=48&lines=THE+TECHNOLOGY+BEHIND+AURELLE;BUILT+WITH+MODERN+TECHNOLOGY;CRAFTED+FOR+PERFORMANCE" alt="Animated technology heading"/>
 
-``` bash
-npm run dev
-```
+<br/>
 
-Open <http://localhost:3000> in your browser.
+<img src="https://skillicons.dev/icons?i=nextjs,react,typescript,tailwind,mongodb,nodejs&theme=light" />
 
-### 5. Create a production build
+</div>
 
-``` bash
-npm run build
-npm run start
-```
+| TECHNOLOGY | PURPOSE |
+|:---|:---|
+| Next.js 16 | Application framework |
+| React 19 | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS 4 | Styling |
+| MongoDB | Database |
+| Mongoose | Database modelling |
+| NextAuth | Authentication |
+| Zustand | State management |
+| Zod | Schema validation |
+| React Hook Form | Form management |
 
-Use only scripts that are present in your project's `package.json`.
+*Technology versions should be checked against the current `package.json` and lockfile.*
 
-## ✧ Suggested Project Structure
+---
 
-The exact structure may differ in your repository. A possible Next.js
-App Router organization is:
+## ✦ PROJECT ARCHITECTURE ✦
 
-``` text
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Georgia&size=23&duration=3000&pause=1000&color=B89562&center=true&vCenter=true&width=650&height=50&lines=EXPLORE+THE+ARCHITECTURE;EVERY+DETAIL+HAS+ITS+PLACE;THE+STRUCTURE+OF+AURELLE" alt="Animated architecture heading"/>
+
+<br/>
+
+**THE PROJECT STRUCTURE**
+
+</div>
+
+```text
 AURELLE/
+│
 ├── public/
-│   ├── images/
-│   └── icons/
+│   └── Static assets and images
+│
 ├── src/
-│   ├── app/
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
-│   ├── components/
-│   ├── lib/
-│   ├── models/
-│   └── services/
-├── .env.local
+│   └── Application source code
+│
+├── tests/
+│   └── Automated tests
+│
+├── docs/
+│   ├── aurelle-animated-wordmark.svg
+│   └── aurelle-experience-theme.gif
+│
+├── .env.example
 ├── .gitignore
+├── next.config.ts
 ├── package.json
+├── package-lock.json
+├── tsconfig.json
+│
 └── README.md
 ```
 
-## ✧ Core Experience
+*The tree shows the project-level layout; consult the repository for the current internal folder structure.*
 
-The following are the intended areas of the storefront. Document each as
-implemented when it is available in the project.
+---
 
--   **Brand landing page** --- a premium first impression and clear
-    brand identity.
--   **Hero reveal** --- a smooth, bottom-to-top screen transition into
-    the homepage.
--   **Jewellery discovery** --- an organized way to browse collections
-    and products.
--   **Product presentation** --- clear product imagery and relevant
-    product information.
--   **Responsive interface** --- layouts that adapt to different screen
-    sizes.
--   **Database connectivity** --- MongoDB connection for application
-    data.
+## ✦ GETTING STARTED ✦
 
-## ✧ Environment & Security
+Follow these steps to run Aurelle locally.
 
--   Store database credentials in environment variables.
--   Never publish passwords, API keys, or private connection strings.
--   Keep `.env.local` out of version control.
--   Validate data on the server before saving it.
--   Use secure authentication and payment integrations if and when those
-    features are added.
+### 01 — Clone the repository
 
-## ✧ Development Notes
+```bash
+git clone https://github.com/VishwaPatel892/eCommerce.git
+```
 
-Before publishing the project, verify:
+### 02 — Navigate into the project
 
--   [ ] MongoDB connection works in the target environment.
--   [ ] The hero reveal works on desktop and mobile.
--   [ ] Images are optimized and have suitable alternative text.
--   [ ] Navigation and product links work correctly.
--   [ ] Loading, empty, and error states are handled.
--   [ ] Environment variables are configured securely.
--   [ ] Production build completes successfully.
+```bash
+cd eCommerce
+```
 
-## ✧ Brand
+### 03 — Install dependencies
 
-::: {align="center"}
-**A U R E L L E**
+```bash
+npm install
+```
 
-*Where elegance becomes an experience.*
-:::
+### 04 — Configure environment variables
 
-------------------------------------------------------------------------
+Create a `.env.local` file in the project root.
 
-::: {align="center"}
-Made with care for **AURELLE**.
+Use the environment variable names and values required by your project's `.env.example`.
 
+For example, a local MongoDB connection may look like:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/ecommerce_next
+```
+
+Keep authentication secrets and database credentials private. Never commit `.env.local` to GitHub.
+
+### 05 — Start the development server
+
+```bash
+npm run dev
+```
+
+
+
+
+
+
+
+</div>
